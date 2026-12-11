@@ -3,258 +3,680 @@
 <head>
 <meta charset="utf-8">
 <title>AtendeTI - SEDUC Piauí</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Registre um problema de TI ou infraestrutura da escola e acompanhe até ser resolvido.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7B2CFF">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AtendeTI">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#FFF9F0;font-family:'Nunito',sans-serif;color:#111}
-button{font-family:'Poppins',sans-serif;cursor:pointer;border:0}
-input,select,textarea{width:100%;padding:13px 15px;border:2.5px solid #111;border-radius:14px;font:700 14px 'Nunito',sans-serif;background:#fff;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#7B2CFF;box-shadow:0 0 0 3px #EDE7FF}
-label{font:800 11px 'Poppins',sans-serif;margin:14px 0 6px;display:block;letter-spacing:.5px}
-.tela{display:none}.tela.ativa{display:flex}
-.aba{display:none}.aba.ativa{display:flex;flex-direction:column;gap:18px}
-.card{border:2.5px solid #111;border-radius:20px;box-shadow:5px 5px 0 #111;background:#fff;padding:18px}
-.chip{border:2.5px solid #111;border-radius:99px;padding:5px 12px;font:800 11px 'Poppins',sans-serif;display:inline-block}
-.btn{height:52px;border:2.5px solid #111;border-radius:14px;font:800 14px 'Poppins',sans-serif;box-shadow:3px 3px 0 #111;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
-.btn-sm{height:38px;font-size:12px;padding:0 14px;box-shadow:2px 2px 0 #111;border-radius:11px}
-.menu{width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:transparent;font:800 14px 'Poppins',sans-serif;display:flex;gap:10px;align-items:center;border:2.5px solid transparent}
-.menu:hover{background:#FFF3B0}
-.menu.ativo{background:#00E5C7;border-color:#111;box-shadow:3px 3px 0 #111}
-.erro{color:#FF2E63;font-size:12px;font-weight:800;margin-top:5px;display:none}
-.badge-notif{position:absolute;top:-6px;right:-6px;background:#FF2E63;color:#fff;border-radius:50%;width:20px;height:20px;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:800}
-.tab-btn{padding:9px 16px;border-radius:99px;border:2px solid #111;background:#fff;font:800 12px 'Poppins',sans-serif}
-.tab-btn.ativo{background:#111;color:#fff}
-.dark{background:#0F1226!important;color:#fff!important}.dark .card,.dark input,.dark select,.dark textarea{background:#1E1E2E!important;color:#fff!important;border-color:#00E5C7!important}.dark .menu:hover{background:#2A2A3A}
-.kpi{flex:1;min-width:160px}
-.progress{height:10px;border-radius:99px;background:#E9E9E9;overflow:hidden;display:flex}
-.progress i{display:block;height:100%}
-#btn-instalar{display:none;position:fixed;right:16px;bottom:16px;z-index:50;background:#FFE600}
-/* celular / tela estreita */
-@media (max-width:820px){
-  .tela.ativa{flex-direction:column}
-  #tela-auth>div{max-width:none!important;padding:24px!important}
-  #tela-auth h1{font-size:36px!important}
-  aside{width:100%!important;height:auto!important;position:static!important;border-right:0!important;border-bottom:3px solid #111}
-  aside .card{display:none}
-  main{padding:16px!important}
-  [style*="grid-template-columns"]{grid-template-columns:1fr!important}
-  #aba-inicio [style*="repeat(4"]{grid-template-columns:1fr 1fr!important}
-  #busca-global{width:100%!important}
-  .card{min-width:0!important}
+:root{--bg:#FFF9F0;--card:#fff;--ink:#14121F;--mut:#5A5670;--ln:#14121F;--soft:#F3EEFF;--tq:#00E5C7;--am:#FFE24A;--rx:#7B2CFF;--rs:#FF6BC1;--acc:#6A1FE8;color-scheme:light}
+:root[data-theme=dark]{--bg:#0F1226;--card:#1A1D36;--ink:#F4F2FF;--mut:#B9B4D6;--ln:#565C94;--soft:#262A4A;--acc:#C3A6FF;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,b,strong,button,label,th{font-family:'Poppins',system-ui,sans-serif}
+h2{font-size:22px;margin:0 0 4px;line-height:1.2}h3{font-size:16px;margin:0 0 8px}p{margin:6px 0}
+button{cursor:pointer;color:inherit;font:inherit}
+:focus-visible{outline:3px solid var(--rx);outline-offset:2px}
+input,select,textarea{width:100%;padding:12px 14px;border:2px solid var(--ln);border-radius:12px;font:600 16px 'Nunito',sans-serif;background:var(--card);color:var(--ink)}
+input[type=file]{padding:9px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}
+[hidden]{display:none!important}
+.btn{min-height:44px;padding:0 18px;border:2px solid var(--ln);border-radius:12px;background:var(--card);font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,box-shadow .12s}
+.btn.pri{background:var(--tq);color:#14121F;box-shadow:3px 3px 0 var(--ln)}
+.btn.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ln)}
+.btn.am{background:var(--am);color:#14121F}
+.btn.big{min-height:52px;font-size:16px;padding:0 24px}
+.btn.sm{min-height:38px;font-size:13px;padding:0 12px}
+.btn.perigo{background:#FFE1E8;color:#9B0030;border-color:#9B0030}
+.link{background:none;border:0;color:var(--acc);font-weight:700;padding:6px 4px;text-decoration:underline;min-height:0}
+.card{background:var(--card);border:2px solid var(--ln);border-radius:18px;padding:18px}
+.muted{color:var(--mut)}small{font-size:13px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.erro{color:#C4003A;font-weight:700;font-size:14px;margin:8px 0 0}
+[data-theme=dark] .erro{color:#FF8FAB}
+.chk{display:flex;gap:10px;align-items:flex-start;font:600 14px 'Nunito',sans-serif}.chk input{width:20px;height:20px;flex:none;margin-top:2px}
+/* login */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.auth-hero{background:linear-gradient(155deg,#5B17D6,#8A2FD0 55%,#C2338F);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.logo{display:flex;align-items:center;gap:10px}.logo b{font-size:22px}
+.mark{width:44px;height:44px;border-radius:14px;background:var(--tq);border:2px solid #14121F;display:grid;place-items:center;font-size:22px;flex:none}
+.tag{margin-left:auto;background:#fff;color:#14121F;border-radius:99px;padding:4px 10px;font:700 12px 'Poppins',sans-serif}
+.auth-hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0}
+.auth-hero h1 span{color:var(--am)}
+.passos{list-style:none;padding:0;margin:18px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.passos li{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);border-radius:99px;padding:8px 14px;font-weight:800}
+.passos b{background:var(--am);color:#14121F;border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;margin-right:6px;font-size:13px}
+.auth-form{padding:40px;display:flex;flex-direction:column;justify-content:center;max-width:520px;width:100%;margin:0 auto}
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.demos .btn{flex-direction:column;min-height:68px;gap:0;font-size:13px}.demos .btn span{font-size:22px}
+.ou{text-align:center;color:var(--mut);margin:20px 0 8px;font-size:14px}
+/* app */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--card);border-right:2px solid var(--ln);padding:18px;display:flex;flex-direction:column;gap:4px}
+.quem{background:var(--soft);border-radius:14px;padding:10px 12px;margin:12px 0 8px;font-size:14px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:2px solid transparent;border-radius:12px;background:none;font-weight:700;font-size:14px;text-align:left}
+.nav:hover{background:var(--soft)}.nav.on{background:var(--tq);color:#14121F;border-color:var(--ln)}
+.main{position:relative;padding:20px 28px 100px;max-width:1120px;width:100%;margin:0 auto}
+#titulo:focus{outline:none}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}.top h1{font-size:26px;margin:0;flex:1;line-height:1.15}
+.ico{width:44px;height:44px;border-radius:50%;border:2px solid var(--ln);background:var(--card);position:relative;font-size:18px;flex:none}
+.badge{position:absolute;top:-5px;right:-5px;background:#D6003C;color:#fff;border-radius:99px;min-width:20px;height:20px;font:700 11px 'Poppins',sans-serif;display:grid;place-items:center;padding:0 4px}
+.notif{position:absolute;right:28px;top:72px;width:min(380px,calc(100vw - 32px));z-index:30;box-shadow:4px 4px 0 var(--ln)}
+.notif li{padding:8px 0;border-top:1.5px solid var(--soft);font-size:14px}.notif ul{list-style:none;padding:0;margin:8px 0}.notif .nova{font-weight:800}
+.view{display:flex;flex-direction:column;gap:18px}
+.hero{background:linear-gradient(135deg,#5B17D6,#B23C98);color:#fff;border-radius:22px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hero h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1}.hero p{font-size:17px}.caju{font-size:76px;line-height:1}
+.atalhos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.atalho{border:2px solid var(--ln);border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;color:#14121F;transition:transform .12s;min-height:96px}
+.atalho:hover{transform:translateY(-2px)}.atalho .ic{font-size:26px}
+.item{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:12px 14px;margin-top:10px;transition:background .12s}
+.item:hover{background:var(--soft)}.item .row{flex-wrap:nowrap;align-items:flex-start}
+.meta{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.st{display:inline-block;border:1.5px solid #14121F;border-radius:99px;padding:2px 10px;font:700 12px 'Poppins',sans-serif;white-space:nowrap;flex:none}
+.bar{display:flex;height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:10px}.bar i{background:var(--tq);display:block}
+.line{padding:12px 0;border-top:1.5px solid var(--soft)}
+.pts .big{font:800 42px/1.1 'Poppins',sans-serif;color:var(--acc)}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.fil{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--ln);background:var(--card);font-weight:700;font-size:13px}.fil.on{background:var(--ink);color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{color:#14121F}.kpi b{display:block;font-size:30px;line-height:1.1}
+.barras .r{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px;margin:8px 0}.barras .t{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}.barras .t i{display:block;height:100%;border-right:1.5px solid var(--ln)}
+dialog{border:2px solid var(--ln);border-radius:20px;padding:20px;width:min(660px,calc(100vw - 24px));max-height:90vh;background:var(--card);color:var(--ink);box-shadow:6px 6px 0 var(--ln)}
+dialog::backdrop{background:rgba(15,18,38,.55)}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--ln);background:var(--card);flex:none}
+.box{background:var(--soft);border-radius:14px;padding:14px;margin:14px 0}
+.tl{padding-left:20px;margin:0}.tl li{margin:8px 0;font-size:14px}
+.chat{background:var(--soft);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;margin-bottom:10px}
+.msg{background:var(--card);border-radius:12px;padding:8px 12px;max-width:85%;font-size:14px}.msg.eu{align-self:flex-end;background:#C9FFF6;color:#14121F}
+.foto{max-width:100%;max-height:320px;border-radius:12px;border:2px solid var(--ln);display:block;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160px);background:#14121F;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:99;transition:transform .25s;max-width:calc(100vw - 32px);text-align:center}.toast.show{transform:translate(-50%,0)}.toast.erro{background:#B00034}
+.dica{font-size:14px;font-weight:700;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.stickers{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.stk{min-height:36px;border:1.5px solid var(--ln);border-radius:99px;background:var(--card);padding:0 12px;font-size:13px;font-weight:700}
+.podio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0;align-items:end}
+.pod{border:2px solid var(--ln);border-radius:16px;padding:12px 6px;text-align:center;display:flex;flex-direction:column;gap:2px;color:#14121F}.p1{background:var(--am);padding-block:24px;order:2}.p2{background:var(--tq);order:1}.p3{background:var(--rs);order:3}.med{font-size:28px}
+.voce{background:var(--soft);border-radius:12px;padding:12px;font-size:16px}
+.regras{list-style:none;padding:0;margin:0}.regras li{padding:9px 0;border-top:1.5px solid var(--soft)}.regras b{display:inline-block;width:3em;color:#00796A}.regras .neg b{color:#C4003A}
+[data-theme=dark] .regras b{color:var(--tq)}[data-theme=dark] .regras .neg b{color:#FF8FAB}
+.selos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.selo{border:2px dashed var(--ln);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}.selo.on{border-style:solid;background:var(--am);color:#14121F}.selo .ic{font-size:28px}.selo:not(.on) .ic{filter:grayscale(1);opacity:.6}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1.5px solid var(--soft);vertical-align:middle}td select{padding:8px;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.tagx{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ln);border-radius:99px;padding:4px 4px 4px 12px;font-weight:700;font-size:14px}.tagx button{width:32px;height:32px;border-radius:50%;border:0;background:var(--soft)}
+.subtabs{display:flex;gap:8px;overflow-x:auto;padding:2px}
+.testes li{padding:8px 0;border-top:1.5px solid var(--soft);list-style:none}.testes{padding:0;margin:10px 0}
+details{border-top:1.5px solid var(--soft);padding:10px 0}summary{cursor:pointer;font-weight:800;min-height:28px}
+.bnav,.fab{display:none}
+@media(max-width:820px){
+  .auth{grid-template-columns:1fr}.auth-hero{padding:24px;gap:18px}.auth-form{padding:24px}
+  .app{grid-template-columns:1fr}.side{display:none}
+  .main{padding:16px 16px 120px}.top h1{font-size:22px}.hide-m{display:none!important}
+  .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:2px solid var(--ln);z-index:20;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bnav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 11px 'Poppins',sans-serif;min-height:52px;border-radius:12px;padding:4px 2px}
+  .bnav button span{font-size:20px}.bnav button.on{background:var(--tq);color:#14121F}
+  .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;background:var(--am);border:2px solid var(--ln);box-shadow:3px 3px 0 var(--ln);font:800 30px 'Poppins',sans-serif;z-index:21;color:#14121F}
+  .atalhos{grid-template-columns:repeat(2,minmax(0,1fr))}.caju{display:none}.notif{right:16px;top:64px}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <!-- LOGIN / CADASTRO -->
-<div id="tela-auth" class="tela ativa" style="min-height:100vh">
-  <div style="flex:1;background:linear-gradient(160deg,#7B2CFF,#FF6BC1 55%,#FFC233);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between">
-    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font:900 28px 'Poppins',sans-serif">AtendeTI 🔥</b><span class="chip" style="background:#fff;color:#111">SEDUC • PIAUÍ</span></div>
+<div id="auth" class="auth" hidden>
+  <section class="auth-hero">
+    <div class="logo"><span class="mark" aria-hidden="true">🍊</span><b>AtendeTI</b><span class="tag">SEDUC · PIAUÍ</span></div>
     <div>
-      <h1 style="font:900 52px 'Poppins',sans-serif;line-height:.95;margin:0">E aí,<br>bora resolver<br>o B.O.? 🚀</h1>
-      <p style="font-size:17px;line-height:1.5;opacity:.95">Registre, acompanhe e resolva pedidos de TI da escola em 30 segundos. Sem corredor, sem recado perdido.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="chip" style="background:#FFE600;color:#111">✨ 30 SEGUNDOS</span><span class="chip" style="background:#00E5C7;color:#111">📍 TERESINA</span><span class="chip" style="background:#fff;color:#111">🍊 CAJU DO PIAUÍ</span></div>
+      <h1>Viu um problema na escola?<br><span>Registre e acompanhe até resolver.</span></h1>
+      <ol class="passos"><li><b>1</b>Registre em 30 s</li><li><b>2</b>A TI assume</li><li><b>3</b>Você acompanha</li></ol>
     </div>
-    <div style="background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.4);border-radius:18px;padding:16px">
-      <b>💡 Na demonstração</b><p style="margin:6px 0 0;font-size:13px;line-height:1.5">Use a conta demo: <b>prof.teste@escola.demo</b> / senha <b>demo123</b><br>Ou crie sua conta ao lado. Tudo fica salvo no navegador.</p>
-    </div>
-  </div>
-  <div style="flex:1;max-width:520px;padding:36px 38px;display:flex;flex-direction:column;justify-content:center">
-    <div id="box-cadastro">
-      <h2 style="font:900 28px 'Poppins',sans-serif;margin:0">Crie sua conta 🚀</h2><p style="color:#666;margin:6px 0 10px">Rápido, jovem e sem burocracia.</p>
-      <form onsubmit="return fazerCadastro(event)">
-        <label>SEU NOME *</label><input id="cad-nome" placeholder="Ex: Aluno Seduc-Pi"><div id="erro-nome" class="erro">⚠️ Coloca seu nome</div>
-        <label>SEU E-MAIL *</label><input id="cad-email" placeholder="Ex: aluno.seduc.pi@escola.demo"><div id="erro-email" class="erro">⚠️ E-mail válido, com @</div>
-        <label>VOCÊ É:</label><select id="cad-perfil"><option>Estudante • Solicitante</option><option>Equipe de TI • Atendente</option><option>Gestão • Administrador</option></select>
-        <label>SUA ESCOLA</label><input id="cad-escola" placeholder="Ex: CETI Teresina" value="CETI Teresina">
-        <label>SENHA *</label><input id="cad-senha" type="password" placeholder="Mínimo 4 caracteres"><div id="erro-senha" class="erro">⚠️ Senha 4+ caracteres</div>
-        <button class="btn" style="background:#00E5C7;width:100%;margin-top:18px" type="submit">CRIAR CONTA 🔥</button>
+    <p>📍 CETI Teresina · Piauí</p>
+  </section>
+  <section class="auth-form">
+    <div id="boxLogin">
+      <h2>Entrar</h2><p class="muted">Seu B.O. com registro, responsável e prazo.</p>
+      <form onsubmit="fazerLogin(event)" novalidate>
+        <label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="username">
+        <label for="lSenha">Senha</label><input id="lSenha" type="password" autocomplete="current-password">
+        <p id="lErro" class="erro" role="alert"></p>
+        <button class="btn pri big" style="width:100%;margin-top:14px">Entrar</button>
       </form>
-      <p style="text-align:center">Já tem conta? <b onclick="trocarAuth('login')" style="color:#7B2CFF;cursor:pointer">Entrar aqui</b></p>
-      <button onclick="usarDemo()" class="btn" style="background:#FFE600;width:100%">ENTRAR COM CONTA DEMO ⚡</button>
+      <p class="ou">ou teste com uma conta demo</p>
+      <div class="demos">
+        <button class="btn" onclick="demo('aluno')"><span aria-hidden="true">🎒</span>Aluno</button>
+        <button class="btn" onclick="demo('ti')"><span aria-hidden="true">🛠️</span>Equipe TI</button>
+        <button class="btn" onclick="demo('adm')"><span aria-hidden="true">📊</span>Gestão</button>
+      </div>
+      <p style="text-align:center">Novo por aqui? <button class="link" onclick="trocarAuth('cad')">Criar conta</button></p>
     </div>
-    <div id="box-login" style="display:none">
-      <h2 style="font:900 28px 'Poppins',sans-serif;margin:0">E aí, voltou! 👋</h2><p style="color:#666">Entra pra resolver seu B.O.</p>
-      <form onsubmit="return fazerLogin(event)">
-        <label>E-MAIL *</label><input id="log-email" placeholder="Seu e-mail" value="prof.teste@escola.demo">
-        <label>SENHA *</label><input id="log-senha" type="password" placeholder="Sua senha" value="demo123"><div id="erro-login" class="erro">⚠️ E-mail ou senha errados</div>
-        <button class="btn" style="background:#FFE600;width:100%;margin-top:18px" type="submit">ENTRAR ✨</button>
+    <div id="boxCad" hidden>
+      <h2>Criar conta</h2><p class="muted">Leva 1 minuto.</p>
+      <form onsubmit="fazerCadastro(event)" novalidate>
+        <label for="cNome">Nome</label><input id="cNome" autocomplete="name" maxlength="60">
+        <label for="cEmail">E-mail</label><input id="cEmail" type="email" autocomplete="email" maxlength="80">
+        <label for="cEscola">Escola</label><input id="cEscola" value="CETI Teresina" maxlength="60">
+        <label for="cSenha">Senha (mín. 6 caracteres)</label><input id="cSenha" type="password" autocomplete="new-password">
+        <label class="chk" style="margin-top:14px"><input id="cAceite" type="checkbox"> <span>Entendi: guardamos só nome, e-mail, escola e meus chamados. Quem vê: eu, a TI e a gestão.</span></label>
+        <p id="cErro" class="erro" role="alert"></p>
+        <button class="btn pri big" style="width:100%;margin-top:14px">Criar conta</button>
       </form>
-      <p style="text-align:center">Não tem conta? <b onclick="trocarAuth('cadastro')" style="color:#7B2CFF;cursor:pointer">Criar agora</b></p>
+      <p style="text-align:center">Já tem conta? <button class="link" onclick="trocarAuth('login')">Entrar</button></p>
     </div>
-  </div>
+  </section>
 </div>
 
 <!-- APP -->
-<div id="tela-app" class="tela" style="min-height:100vh">
-  <aside style="width:280px;background:#fff;border-right:3px solid #111;padding:20px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh">
-    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><div style="width:48px;height:48px;background:#00E5C7;border:3px solid #111;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:24px">🍊</div><div><b style="font:900 20px 'Poppins',sans-serif">AtendeTI</b><div style="font-size:11px;font-weight:800;color:#7B2CFF">SEDUC • PIAUÍ • TERESINA</div></div></div>
-    <button class="menu ativo" id="m-inicio" onclick="mudarAba('inicio')">🏠 Início</button>
-    <button class="menu" id="m-chamados" onclick="mudarAba('chamados')">📋 Meus chamados <span id="qtd-chamados" class="chip" style="background:#FFE600;margin-left:auto">3</span></button>
-    <button class="menu" id="m-novo" onclick="mudarAba('novo')">✨ Novo chamado</button>
-    <button class="menu" id="m-painel" onclick="mudarAba('painel')">📊 Painel da gestão</button>
-    <button class="menu" id="m-ajuda" onclick="mudarAba('ajuda')">💬 Ajuda e calendário</button>
-    <div class="card" style="margin-top:12px;background:#111;color:#fff">
-      <b>⭐ Seus pontos: <span id="pontos-side">120</span></b><p style="font-size:12px;line-height:1.5;margin:8px 0">Selos: 🏆 Detector de B.O. • 🔥 Foco total<br>Ranking: <b>3º lugar</b> • Só você vê seus dados</p>
-      <button onclick="verRanking()" class="btn btn-sm" style="background:#FFE600;width:100%">VER RANKING 🏆</button>
-    </div>
-    <div style="margin-top:auto;display:flex;gap:8px">
-      <button onclick="toggleDark()" class="btn btn-sm" style="background:#111;color:#fff;flex:1">🌙 Modo escuro</button>
-      <button onclick="sair()" class="btn btn-sm" style="background:#fff;flex:1">SAIR ↩</button>
-    </div>
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="logo"><span class="mark" aria-hidden="true">🍊</span><b>AtendeTI</b></div>
+    <div class="quem" id="quem"></div>
+    <nav id="nav" aria-label="Menu principal"></nav>
+    <button class="btn" style="margin-top:auto" onclick="sair()">Sair</button>
   </aside>
-
-  <main id="main-app" style="flex:1;padding:22px 26px;max-width:1100px;margin:0 auto;width:100%">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
-      <div><h1 id="boas-vindas" style="font:900 28px 'Poppins',sans-serif;margin:0">Olá, Lavinia! 👋</h1><p style="margin:4px 0 0;color:#666">O que vamos resolver hoje? <span id="selo-perfil" class="chip" style="background:#C6FF00">ESTUDANTE</span></p></div>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <input id="busca-global" placeholder="🔍 Buscar chamado, ex: Wifi..." oninput="buscarGlobal()" style="width:280px">
-        <button onclick="abrirNotificacoes()" style="position:relative;width:48px;height:48px;border:2.5px solid #111;border-radius:50%;background:#FFE600;font-size:18px">🔔<span id="badge-notif" class="badge-notif">2</span></button>
-        <button onclick="mudarAba('novo')" class="btn" style="background:#00E5C7">+ NOVO CHAMADO</button>
-      </div>
-    </div>
-
-    <div id="box-notif" style="display:none;background:#111;color:#fff;border:2.5px solid #111;border-radius:18px;padding:16px;margin-top:16px">
-      <b>🔔 Notificações</b><p style="font-size:13px;line-height:1.7;margin:8px 0">✅ #0151 mudou para <b>Em análise</b> • Hoje, 15h<br>💬 TI respondeu: "Já estamos vendo seu Wifi"<br>⚠️ Manutenção no laboratório amanhã, 8h às 10h</p>
-      <button onclick="fecharNotificacoes()" class="btn btn-sm" style="background:#00E5C7">Entendi! Marcar como lido</button>
-    </div>
-
-    <!-- INICIO -->
-    <div id="aba-inicio" class="aba ativa" style="margin-top:18px">
-      <div style="display:flex;gap:16px;flex-wrap:wrap">
-        <div class="card" style="flex:2;min-width:300px;background:linear-gradient(135deg,#7B2CFF,#FF6BC1);color:#fff;position:relative;overflow:hidden"><span class="chip" style="background:#fff;color:#111;position:absolute;top:14px;right:14px">DEU BOM! ✨</span><h2 style="font:900 30px 'Poppins',sans-serif;margin:0;line-height:1.1">E aí,<br>bora resolver? 🚀</h2><p style="font-weight:700">Conta o B.O. em 30 segundos. A TI já recebe na hora.</p><button onclick="mudarAba('novo')" class="btn" style="background:#FFE600">ABRIR CHAMADO ⚡</button><div style="position:absolute;right:16px;bottom:8px;font-size:64px">🍊</div></div>
-        <div class="card" style="flex:1;min-width:240px;background:#FFE600"><b>⚠️ AVISO DA ESCOLA</b><p style="font-size:13px;line-height:1.5;margin:8px 0">Manutenção no laboratório amanhã, 8h às 10h. Aproveita para usar a biblioteca!</p><button onclick="mudarAba('ajuda')" class="btn btn-sm" style="background:#fff">VER CALENDÁRIO 📅</button></div>
-      </div>
-
-      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font:800 18px 'Poppins',sans-serif">Abertura rápida ⚡</h3><span class="chip" style="background:#C6FF00">30 SEG</span></div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px">
-        <button onclick="abrirRapido('Wifi caiu')" style="text-align:left;padding:16px;border:2.5px solid #111;border-radius:18px;background:#FFE600;box-shadow:3px 3px 0 #111"><div style="font-size:28px">📶</div><b>Wifi caiu</b><div style="font-size:12px">1 toque e já abre</div></button>
-        <button onclick="abrirRapido('PC travou')" style="text-align:left;padding:16px;border:2.5px solid #111;border-radius:18px;background:#00E5C7;box-shadow:3px 3px 0 #111"><div style="font-size:28px">💻</div><b>PC travou</b><div style="font-size:12px">Lab • Sala</div></button>
-        <button onclick="abrirRapido('Esqueci a senha')" style="text-align:left;padding:16px;border:2.5px solid #111;border-radius:18px;background:#FF6BC1;color:#fff;box-shadow:3px 3px 0 #111"><div style="font-size:28px">🔑</div><b>Esqueci a senha</b><div style="font-size:12px">Portal • Wifi</div></button>
-        <button onclick="mudarAba('novo')" style="text-align:left;padding:16px;border:2.5px solid #111;border-radius:18px;background:#fff;box-shadow:3px 3px 0 #111"><div style="font-size:28px">❓</div><b>Outro B.O.</b><div style="font-size:12px">Conta pra gente</div></button>
-      </div></div>
-
-      <div style="display:flex;gap:16px;flex-wrap:wrap">
-        <div class="card" style="flex:1;min-width:280px"><b>🔥 Mais pedidos hoje na sua escola</b><p style="font-size:13px;line-height:1.7">📶 Wifi da sala 5 - 8 alunos reportaram<br>💻 PC do lab 2 travando - 5 alunos<br>🔑 Senha do portal - 3 alunos</p><button onclick="abrirRapido('Wifi caiu')" class="btn btn-sm" style="background:#EDE7FF;width:100%">Tô com esse problema também +1</button></div>
-        <div class="card" style="flex:1;min-width:280px"><div style="display:flex;justify-content:space-between"><b>#0151 • Acesso ao portal</b><span class="chip" style="background:#FFE600">Em análise</span></div><div class="progress" style="margin:14px 0"><i style="width:50%;background:#00E5C7"></i></div><div style="font-size:12px;color:#666">Aberta → Em análise → Em atendimento → Concluída • Previsão: hoje, 16h</div><button onclick="mudarAba('chamados')" class="btn btn-sm" style="background:#EDE7FF;width:100%;margin-top:12px">VER MEUS CHAMADOS →</button></div>
-      </div>
-    </div>
-
-    <!-- CHAMADOS -->
-    <div id="aba-chamados" class="aba" style="margin-top:18px">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 style="margin:0;font:900 24px 'Poppins',sans-serif">Meus chamados 📋</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="tab-btn ativo" id="f-todos" onclick="filtrar('Todos')">Todos</button><button class="tab-btn" id="f-aberta" onclick="filtrar('Aberta')">Aberta</button><button class="tab-btn" id="f-analise" onclick="filtrar('Em análise')">Em análise</button><button class="tab-btn" id="f-atendimento" onclick="filtrar('Em atendimento')">Em atendimento</button><button class="tab-btn" id="f-concluida" onclick="filtrar('Concluída')">Concluída</button></div></div>
-      <p style="margin:0;color:#666;font-size:13px">Só você, a TI e a gestão veem. 🔒 Clique em um chamado para abrir o detalhe, chat e mudar o status.</p>
-      <div id="lista-chamados" style="display:grid;grid-template-columns:1fr 1fr;gap:16px"></div>
-      <div class="card"><b>💬 Chat com a TI • <span id="chat-titulo">#0151</span></b><div id="chat-box" style="background:#F2F2F2;color:#111;border-radius:14px;padding:12px;margin:10px 0;font-size:13px;line-height:1.7;min-height:80px"><b>TI:</b> Já estamos vendo seu Wifi 😉<br><b>Você:</b> Valeu! É da sala 5.</div><div style="display:flex;gap:8px"><input id="chat-msg" placeholder="Escreve aqui..." onkeydown="if(event.key==='Enter')enviarChat()"><button onclick="enviarChat()" class="btn btn-sm" style="background:#00E5C7">Enviar</button></div><p style="font-size:11px;color:#666">Tudo fica no histórico do chamado, sem precisar ir para o WhatsApp.</p></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button onclick="mudarAba('novo')" class="btn" style="background:#FFE600">+ NOVO CHAMADO</button><button onclick="tentarAbrirFila()" class="btn" style="background:#fff">🔒 TESTE: Tentar abrir fila da TI</button><button onclick="simularTransicaoInvalida()" class="btn" style="background:#fff">TESTE: Transição inválida ⛔</button></div>
-    </div>
-
-    <!-- NOVO -->
-    <div id="aba-novo" class="aba" style="margin-top:18px">
-      <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start">
-        <div class="card"><h2 style="margin:0;font:900 24px 'Poppins',sans-serif">Novo chamado ✨</h2><p style="color:#666;margin:6px 0">30 segundos e pronto!</p>
-          <form onsubmit="return salvarChamado(event)">
-            <label>TÍTULO *</label><input id="titulo" placeholder="Ex: Wifi da sala 5"><div id="erro-titulo" class="erro">⚠️ Preenche o título!</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>CATEGORIA</label><select id="categoria"><option>Internet</option><option>Laboratório</option><option>Login e senha</option><option>Outro problema</option></select></div><div><label>ONDE? • AMBIENTE</label><select id="local"><option>Sala de aula</option><option>Laboratório</option><option>Biblioteca</option><option>Pátio</option></select></div></div>
-            <label>PRIORIDADE</label><select id="prioridade"><option>Baixa</option><option>Média</option><option selected>Alta</option><option>Urgente 🔥</option></select>
-            <label>📸 TIRA FOTO DO PROBLEMA (opcional)</label><input id="foto" type="file" accept="image/*" capture="environment" onchange="mostrarFoto(event)"><div id="preview-foto" style="margin-top:8px;font-size:12px;color:#666"></div>
-            <label>DESCREVE O B.O. *</label><textarea id="descricao" rows="4" placeholder="O que aconteceu?"></textarea><div id="erro-desc" class="erro">⚠️ Conta o que aconteceu!</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="chip" style="background:#fff" onclick="usarSticker('🌵 Mandacaru')">🌵 Mandacaru</button><button type="button" class="chip" style="background:#fff" onclick="usarSticker('☀️ Sol do Sertão')">☀️ Sol do Sertão</button><button type="button" class="chip" style="background:#fff" onclick="usarSticker('🎓 Partiu ENEM')">🎓 Partiu ENEM</button></div>
-            <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" style="background:#00E5C7;flex:1" type="submit">ENVIAR 🚀 +10 PONTOS</button><button type="button" onclick="limparForm()" class="btn" style="background:#fff">LIMPAR</button></div>
-          </form>
-        </div>
-        <div class="card" style="background:#111;color:#fff"><b>💡 Como escrever um bom chamado?</b><ul style="font-size:13px;line-height:1.7"><li>Coloca onde é: sala, lab ou biblioteca</li><li>Conta o que aconteceu, quando começou</li><li>Se puder, manda foto do problema</li><li>Escolhe a prioridade certa: Urgente é só se trava a aula</li></ul><b>Exemplo bom:</b><p style="font-size:13px;background:#222;padding:10px;border-radius:10px">"Wifi da sala 5 caiu hoje, 14h. Nenhum celular conecta."</p></div>
-      </div>
-    </div>
-
-    <!-- PAINEL -->
-    <div id="aba-painel" class="aba" style="margin-top:18px">
-      <h2 style="margin:0;font:900 24px 'Poppins',sans-serif">Painel da gestão 📊</h2>
-      <div style="display:flex;gap:14px;flex-wrap:wrap">
-        <div class="card kpi" style="background:#EDE7FF"><div style="font-size:28px;font-weight:900" id="kpi-total">12</div><div>Total de pedidos</div></div>
-        <div class="card kpi" style="background:#FFE600"><div style="font-size:28px;font-weight:900" id="kpi-abertos">4</div><div>Abertos / Em análise</div></div>
-        <div class="card kpi" style="background:#00E5C7"><div style="font-size:28px;font-weight:900" id="kpi-concluidos">6</div><div>Concluídos</div></div>
-        <div class="card kpi" style="background:#FF6BC1;color:#fff"><div style="font-size:28px;font-weight:900">2h30</div><div>Tempo médio</div></div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-        <div class="card"><b>Por status</b><p style="font-size:13px;line-height:1.8">🟡 Aberta: 2<br>🟠 Em análise: 2<br>🔵 Em atendimento: 2<br>🟢 Concluída: 6</p><div class="progress"><i style="width:50%;background:#00E5C7"></i><i style="width:50%;background:#FFE600"></i></div><small>50% concluídos</small></div>
-        <div class="card"><b>Por categoria</b><p style="font-size:13px;line-height:1.8">📶 Internet: 5<br>💻 Laboratório: 4<br>🔑 Login e senha: 3</p><button onclick="exportarRelatorio()" class="btn btn-sm" style="background:#111;color:#fff">⬇ EXPORTAR RELATÓRIO</button></div>
-      </div>
-      <div class="card"><b>Fluxo oficial - não muda:</b><p style="margin:8px 0">Aberta → Em análise → Em atendimento → Concluída</p><button onclick="simularTransicaoInvalida()" class="btn btn-sm" style="background:#fff">TESTE: Transição inválida ⛔</button></div>
-    </div>
-
-    <!-- AJUDA -->
-    <div id="aba-ajuda" class="aba" style="margin-top:18px">
-      <h2 style="margin:0;font:900 24px 'Poppins',sans-serif">Ajuda + Calendário 💜</h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-        <div class="card"><b>📅 Calendário da escola</b><p style="font-size:13px;line-height:1.8">📚 Lab livre para estudo: Seg e Qua, 14h às 16h<br>🧪 Manutenção lab: Amanhã 8h às 10h<br>🎓 Aulão ENEM: Sexta, 15h</p><button onclick="adicionarLembrete()" class="btn btn-sm" style="background:#FFE600">+ ADICIONAR LEMBRETE</button></div>
-        <div class="card"><b>❓ Perguntas frequentes</b><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><button onclick="mostrarResposta('Como acompanhar? Abra Meus Chamados e clique no chamado. O histórico mostra tudo.')" class="btn btn-sm" style="background:#F2F2F2;justify-content:flex-start">Como acompanhar meu pedido?</button><button onclick="mostrarResposta('Esqueci a senha: no Login, use a conta demo ou crie outra conta. Na versão completa terá Recuperar senha.')" class="btn btn-sm" style="background:#F2F2F2;justify-content:flex-start">Esqueci minha senha, e agora?</button><button onclick="mostrarResposta('Quem vê meu pedido? Só você, a TI e a gestão. Seus colegas não veem.')" class="btn btn-sm" style="background:#F2F2F2;justify-content:flex-start">Quem vê meu pedido?</button></div><p id="resposta-ajuda" style="font-size:13px;background:#EDE7FF;color:#111;padding:10px;border-radius:10px;margin-top:10px">Clique em uma pergunta acima.</p></div>
-      </div>
-    </div>
+  <main class="main">
+    <header class="top">
+      <h1 id="titulo" tabindex="-1"></h1>
+      <button class="ico" id="bSino" aria-label="Notificações" aria-expanded="false" onclick="toggleNotif()">🔔<span id="badge" class="badge" hidden></span></button>
+      <button class="ico" aria-label="Alternar modo escuro" onclick="toggleDark()">🌙</button>
+      <button class="btn pri hide-m" onclick="ir('novo')">+ Abrir chamado</button>
+    </header>
+    <div id="notif" class="card notif" hidden></div>
+    <div id="view" class="view"></div>
   </main>
+  <button class="fab" id="fab" aria-label="Abrir chamado" onclick="ir('novo')">+</button>
+  <nav class="bnav" id="bnav" aria-label="Menu"></nav>
 </div>
 
-<button id="btn-instalar" class="btn">📲 INSTALAR APP</button>
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
-// Escapa texto digitado antes de ir para innerHTML (evita injeção de HTML/script).
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-var usuarioAtual=null, pontos=120, filtroAtual='Todos', buscaAtual='', selecionado=null;
-var usuarios=[]; try{usuarios=JSON.parse(localStorage.getItem('atendeti_usuarios')||'[]')}catch(e){usuarios=[]}
-if(!usuarios.length) usuarios=[{nome:'Prof. Teste',email:'prof.teste@escola.demo',senha:'demo123',perfil:'Estudante • Solicitante'}];
-var chamados=[
-{id:'#0151',titulo:'Acesso ao portal',status:'Em análise',categoria:'Login e senha',local:'Sala de aula',prioridade:'Alta',descricao:'Não consigo entrar no portal da escola.'},
-{id:'#0148',titulo:'Projetor sala 3',status:'Em atendimento',categoria:'Laboratório',local:'Sala de aula',prioridade:'Alta',descricao:'Projetor não liga.'},
-{id:'#0145',titulo:'Wifi da sala 5',status:'Aberta',categoria:'Internet',local:'Sala de aula',prioridade:'Urgente 🔥',descricao:'Wifi caiu, ninguém conecta.'}
-];
-try{var salvos=JSON.parse(localStorage.getItem('atendeti_chamados')||'null');if(salvos)chamados=salvos}catch(e){}
-function salvarChamados(){try{localStorage.setItem('atendeti_chamados',JSON.stringify(chamados))}catch(e){}}
-function trocarAuth(t){document.getElementById('box-cadastro').style.display=t==='cadastro'?'block':'none';document.getElementById('box-login').style.display=t==='login'?'block':'none'}
-function fazerCadastro(e){e.preventDefault();var nome=document.getElementById('cad-nome').value.trim(),email=document.getElementById('cad-email').value.trim(),senha=document.getElementById('cad-senha').value,perfil=document.getElementById('cad-perfil').value;var ok=true;document.getElementById('erro-nome').style.display=nome?'none':'block';if(!nome)ok=false;document.getElementById('erro-email').style.display=(email&&email.indexOf('@')>-1)?'none':'block';if(!email||email.indexOf('@')<0)ok=false;document.getElementById('erro-senha').style.display=senha.length>=4?'none':'block';if(senha.length<4)ok=false;if(!ok)return false;usuarios.push({nome:nome,email:email,senha:senha,perfil:perfil});try{localStorage.setItem('atendeti_usuarios',JSON.stringify(usuarios))}catch(e){}usuarioAtual={nome:nome,email:email,perfil:perfil};pontos+=20;atualizarPontos();alert('Conta criada! Bem-vindo, '+nome+' 🎉 +20 pontos');entrarNoApp();return false}
-function fazerLogin(e){e.preventDefault();var email=document.getElementById('log-email').value.trim(),senha=document.getElementById('log-senha').value;var a=usuarios.find(u=>u.email===email&&u.senha===senha);if(!a){document.getElementById('erro-login').style.display='block';return false}usuarioAtual=a;entrarNoApp();return false}
-function usarDemo(){usuarioAtual={nome:'Prof. Teste',email:'prof.teste@escola.demo',perfil:'Estudante • Solicitante'};entrarNoApp()}
-function entrarNoApp(){document.getElementById('tela-auth').classList.remove('ativa');document.getElementById('tela-app').classList.add('ativa');document.getElementById('selo-perfil').innerText=usuarioAtual.perfil.indexOf('TI')>-1?'EQUIPE TI':(usuarioAtual.perfil.indexOf('Gestão')>-1?'GESTÃO':'ESTUDANTE');document.getElementById('boas-vindas').innerText='Olá, '+usuarioAtual.nome.split(' ')[0]+'! 👋';renderChamados();atualizarPontos();mudarAba('inicio')}
-function sair(){document.getElementById('tela-app').classList.remove('ativa');document.getElementById('tela-auth').classList.add('ativa');trocarAuth('login')}
-function mudarAba(aba){document.querySelectorAll('.aba').forEach(a=>a.classList.remove('ativa'));document.querySelectorAll('.menu').forEach(m=>m.classList.remove('ativo'));document.getElementById('aba-'+aba).classList.add('ativa');var b=document.getElementById('m-'+aba);if(b)b.classList.add('ativo');if(aba==='chamados')renderChamados();if(aba==='painel')atualizarPainel();window.scrollTo(0,0)}
-function atualizarPontos(){document.getElementById('pontos-side').innerText=pontos}
-function abrirRapido(txt){document.getElementById('titulo').value=txt;document.getElementById('descricao').value=txt+' - preciso de ajuda!';if(txt.indexOf('Wifi')>-1)document.getElementById('categoria').value='Internet';if(txt.indexOf('PC')>-1)document.getElementById('categoria').value='Laboratório';if(txt.indexOf('senha')>-1)document.getElementById('categoria').value='Login e senha';mudarAba('novo')}
-function filtrar(f){filtroAtual=f;document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('ativo'));var map={'Todos':'f-todos','Aberta':'f-aberta','Em análise':'f-analise','Em atendimento':'f-atendimento','Concluída':'f-concluida'};document.getElementById(map[f]).classList.add('ativo');renderChamados()}
-function buscarGlobal(){buscaAtual=document.getElementById('busca-global').value.toLowerCase();if(document.getElementById('aba-chamados').classList.contains('ativa'))renderChamados();else if(buscaAtual){mudarAba('chamados');renderChamados()}}
-function corStatus(s){return s==='Aberta'?'#FFE600':s==='Em análise'?'#FFB800':s==='Em atendimento'?'#00E5C7':'#7B2CFF'}
-function renderChamados(){var l=document.getElementById('lista-chamados');var lista=chamados.filter(c=>(filtroAtual==='Todos'||c.status===filtroAtual)&&(!buscaAtual||(c.titulo+c.id+c.categoria).toLowerCase().includes(buscaAtual)));document.getElementById('qtd-chamados').innerText=chamados.length;if(!lista.length){l.innerHTML='<div class="card">Nenhum chamado encontrado com esse filtro / busca. <button onclick="filtrar(\'Todos\');document.getElementById(\'busca-global\').value=\'\';buscaAtual=\'\';renderChamados()" class="btn btn-sm" style="background:#FFE600">Limpar filtro</button></div>';return}l.innerHTML=lista.map(c=>'<div class="card" onclick="selecionarChamado(\''+c.id+'\')" style="cursor:pointer;'+(selecionado===c.id?'outline:3px solid #7B2CFF':'')+'"><div style="display:flex;justify-content:space-between;gap:10px"><b>'+c.id+' • '+esc(c.titulo)+'</b><span class="chip" style="background:'+corStatus(c.status)+';color:#111">'+c.status+'</span></div><p style="font-size:13px;margin:8px 0">'+esc(c.descricao)+'</p><div style="font-size:12px;opacity:.7">'+esc(c.categoria)+' • '+esc(c.local)+' • '+esc(c.prioridade)+'</div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap" onclick="event.stopPropagation()"><button onclick="avancarStatus(\''+c.id+'\')" class="btn btn-sm" style="background:#00E5C7">▶ Avançar status</button><button onclick="selecionarChamado(\''+c.id+'\')" class="btn btn-sm" style="background:#EDE7FF">Ver detalhe</button></div></div>').join('')}
-function selecionarChamado(id){selecionado=id;var c=chamados.find(x=>x.id===id);document.getElementById('chat-titulo').innerText=id+' • '+c.titulo;document.getElementById('chat-box').innerHTML='<b>TI:</b> Estamos vendo seu chamado <b>'+id+'</b> 😉<br><b>Você:</b> '+esc(c.descricao);renderChamados()}
-function avancarStatus(id){var c=chamados.find(x=>x.id===id);var fluxo=['Aberta','Em análise','Em atendimento','Concluída'];var i=fluxo.indexOf(c.status);if(i>=3){alert('✅ Este chamado já está Concluído!');return}c.status=fluxo[i+1];salvarChamados();alert('✅ '+id+' avançou para: '+c.status);renderChamados();atualizarPainel()}
-function salvarChamado(e){e.preventDefault();var t=document.getElementById('titulo').value.trim(),d=document.getElementById('descricao').value.trim();document.getElementById('erro-titulo').style.display=t?'none':'block';document.getElementById('erro-desc').style.display=d?'none':'block';if(!t||!d){alert('⚠️ Preenche título e descrição!');return false}var nid='#0'+(150+chamados.length+2);chamados.unshift({id:nid,titulo:t,status:'Aberta',categoria:document.getElementById('categoria').value,local:document.getElementById('local').value,prioridade:document.getElementById('prioridade').value,descricao:d});salvarChamados();pontos+=10;atualizarPontos();document.getElementById('badge-notif').innerText='3';alert('Chamado criado! 🎉 '+nid+' - Aberta • +10 pontos');limparForm();mudarAba('chamados');return false}
-function limparForm(){document.getElementById('titulo').value='';document.getElementById('descricao').value='';document.getElementById('preview-foto').innerText=''}
-function mostrarFoto(e){var f=e.target.files[0];if(f){document.getElementById('preview-foto').innerText='📸 Foto anexada: '+f.name;alert('Foto anexada! 📸')}}
-function usarSticker(s){var d=document.getElementById('descricao');d.value=d.value+' '+s}
-function enviarChat(){var m=document.getElementById('chat-msg').value.trim();if(!m)return;var box=document.getElementById('chat-box');box.innerHTML+='<br><b>Você:</b> '+esc(m);document.getElementById('chat-msg').value='';setTimeout(()=>{box.innerHTML+='<br><b>TI:</b> Recebido! Já estamos vendo 👀'},700)}
-function abrirNotificacoes(){document.getElementById('box-notif').style.display='block'}
-function fecharNotificacoes(){document.getElementById('box-notif').style.display='none';document.getElementById('badge-notif').innerText='0'}
-function toggleDark(){document.getElementById('main-app').classList.toggle('dark');document.querySelector('aside').style.background=document.getElementById('main-app').classList.contains('dark')?'#1E1E2E':'#fff';document.querySelector('aside').style.color=document.getElementById('main-app').classList.contains('dark')?'#fff':''}
-function tentarAbrirFila(){if(usuarioAtual&&usuarioAtual.perfil.indexOf('Solicitante')===-1&&usuarioAtual.perfil.indexOf('Estudante')===-1){alert('✅ Você pode abrir a fila, você é da TI / Gestão. Indo para o Painel...');mudarAba('painel');return}alert('⛔ BLOQUEADO! Essa tela é só da equipe de TI. Evento registrado no log de segurança.')}
-function simularTransicaoInvalida(){alert('⛔ TRANSIÇÃO INVÁLIDA! Um chamado Aberto NÃO pode ir direto para Concluído. Tem que passar por Em análise e Em atendimento.')}
-function atualizarPainel(){document.getElementById('kpi-total').innerText=12+chamados.length-3;document.getElementById('kpi-abertos').innerText=chamados.filter(c=>c.status!=='Concluída').length;document.getElementById('kpi-concluidos').innerText=chamados.filter(c=>c.status==='Concluída').length+5}
-function exportarRelatorio(){alert('📊 Relatório exportado! Total: '+chamados.length+' chamados no protótipo. Na versão completa, baixa em PDF.')}
-function verRanking(){alert('🏆 Ranking da turma:\n1º - Maria - 210 pts\n2º - Fernanda - 180 pts\n3º - Você - '+pontos+' pts\nContinue abrindo chamados para subir!')}
-function adicionarLembrete(){var t=prompt('Qual lembrete? Ex: Levar cabo HDMI amanhã');if(t)alert('✅ Lembrete salvo: '+t)}
-function mostrarResposta(txt){document.getElementById('resposta-ajuda').innerText=txt}
-renderChamados();
+{
+const $=s=>document.querySelector(s);
+const KEY='atendeti_v2';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=null, busca='', fotoTmp=null, pre=null;
 
-// ---- App instalável (PWA) ----
-if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('sw.js')}
-var pedidoInstalar=null, btnInstalar=document.getElementById('btn-instalar');
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedidoInstalar=e;btnInstalar.style.display='inline-flex'});
-btnInstalar.onclick=function(){if(!pedidoInstalar)return;pedidoInstalar.prompt();pedidoInstalar.userChoice.then(function(){pedidoInstalar=null;btnInstalar.style.display='none'})};
-window.addEventListener('appinstalled',function(){btnInstalar.style.display='none'});
+/* ---------- regras ---------- */
+const ST=['Aberta','Em análise','Em atendimento','Aguardando solicitante','Concluída','Cancelada'];
+const COR={'Aberta':'#FFE24A','Em análise':'#FFB800','Em atendimento':'#00E5C7','Aguardando solicitante':'#FF9ED6','Concluída':'#7B2CFF','Cancelada':'#C9C6D6'};
+const FLUXO={'Aberta':['Em análise','Cancelada'],'Em análise':['Em atendimento','Aguardando solicitante','Cancelada'],'Em atendimento':['Concluída','Aguardando solicitante','Cancelada'],'Aguardando solicitante':['Em análise','Cancelada'],'Concluída':[],'Cancelada':[]};
+const FINAL=s=>s==='Concluída'||s==='Cancelada';
+const PRIOR=['Urgente','Alta','Média','Baixa'];
+const PERM={sol:['inicio','chamados','novo','guardioes','perfil','ajuda'],ti:['inicio','chamados','novo','painel','guardioes','perfil','ajuda'],adm:['inicio','chamados','novo','painel','admin','guardioes','perfil','ajuda']};
+const PERFIL={sol:'Solicitante',ti:'Atendente · TI',adm:'Administrador · Gestão'};
+const STICKERS=['🌵 Mandacaru','☀️ Sol do Sertão','🎓 Partiu ENEM'];
+const SELOS={detector:{ic:'🔎',nome:'Detector de B.O.',crit:'Ser o 1º a relatar um problema que recebeu 3+ apoios'},relato:{ic:'✍️',nome:'Relato Perfeito',crit:'5 relatos completos seguidos, sem a TI pedir mais informação'},mentor:{ic:'🤝',nome:'Mentor da Turma',crit:'10 apoios em chamados que foram resolvidos'},guardiao:{ic:'🛡️',nome:'Guardião da Escola',crit:'200 pontos e 3 resoluções confirmadas'}};
+const podeMudar=(de,para)=>(FLUXO[de]||[]).includes(para);
+const podeAcessar=(perfil,v)=>(PERM[perfil]||[]).includes(v);
+const podeEditarStatus=perfil=>perfil==='ti'||perfil==='adm';
+const letras=x=>(String(x).match(/[a-zà-ÿ0-9]/gi)||[]).length;
+const semSticker=d=>STICKERS.reduce((s,k)=>s.split(k).join(''),String(d));
+function validarChamado(t,d){
+  if(letras(t)<5)return 'Escreva um título com pelo menos 5 letras.';
+  if(letras(semSticker(d))<15)return 'Descreva o problema com pelo menos 15 letras.';
+  return '';
+}
+const relatoCompleto=c=>letras(c.titulo)>=5&&!!c.local&&!!c.categoria&&letras(semSticker(c.descricao))>=30;
+
+/* ---------- utilidades ---------- */
+const agora=()=>Date.now();
+const hora=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const hoje=()=>new Date().toLocaleDateString('pt-BR');
+const mesAtual=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
+const fmtDur=ms=>{const m=Math.round(ms/6e4);return m<60?m+' min':Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
+const user=id=>S.users.find(u=>u.id===id);
+const me=()=>S&&user(S.sessao);
+const nomeU=id=>{const u=user(id);return u?u.apelido:'Usuário removido'};
+const cham=n=>S.chamados.find(c=>c.num===n);
+const numTxt=n=>'#0'+n;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Sem espaço para salvar. Use uma foto menor.','erro')}}
+function toast(msg,tipo){const t=$('#toast');t.textContent=msg;t.className='toast show '+(tipo||'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',3000)}
+function log(evento,quem){S.logs.push({t:agora(),quem:quem||(me()?me().apelido:'—'),evento});if(S.logs.length>300)S.logs.shift()}
+function notif(para,txt){S.notifs.push({t:agora(),para,txt,lido:false});if(S.notifs.length>300)S.notifs.shift()}
+const equipe=()=>S.users.filter(u=>u.perfil!=='sol');
+
+async function hashSenha(salt,senha){
+  if(window.crypto&&crypto.subtle){
+    const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+senha));
+    return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  // shortcut: sem Web Crypto (página sem HTTPS) usa hash simples não criptográfico; em produção o hash (bcrypt) fica no servidor
+  let h=2166136261;for(const c of salt+':'+senha){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return 'f'+(h>>>0).toString(16);
+}
+const novoSalt=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');
+
+/* ---------- pontos e selos ---------- */
+function checkMes(u){const m=mesAtual();if(u.mes!==m){u.mes=m;u.pontosMes=0}}
+function addPts(u,n){if(!u||u.perfil!=='sol')return;checkMes(u);u.pontos=Math.max(0,u.pontos+n);u.pontosMes=Math.max(0,u.pontosMes+n);checarSelos(u)}
+function selo(u,k){if(u&&u.perfil==='sol'&&!u.selos.includes(k)){u.selos.push(k);notif(u.id,'Novo selo conquistado: '+SELOS[k].nome)}}
+function checarSelos(u){if(u.st.seguidos>=5)selo(u,'relato');if(u.st.apoiosRes>=10)selo(u,'mentor');if(u.pontos>=200&&u.st.conf>=3)selo(u,'guardiao')}
+function ranking(){const l=S.users.filter(u=>u.perfil==='sol');l.forEach(checkMes);return l.sort((a,b)=>b.pontosMes-a.pontosMes)}
+function posTexto(u){
+  const r=ranking(),p=r.indexOf(u)+1;
+  if(p===1)return 'Você lidera o ranking do mês! 🏆';
+  return `Você está em ${p}º. Faltam ${r[p-2].pontosMes-u.pontosMes+1} pts para subir.`;
+}
+
+/* ---------- dados de demonstração ---------- */
+async function seed(){
+  const t=agora(),H=36e5;
+  const st=()=>({seguidos:0,completos:0,apoiosRes:0,conf:0,apoioDia:'',apoioN:0});
+  const mk=async(id,nome,apelido,email,perfil,pts)=>{const salt=novoSalt();return{id,nome,apelido,email,perfil,escola:'CETI Teresina',salt,hash:email?await hashSenha(salt,'demo123'):null,pontos:pts,mes:mesAtual(),pontosMes:pts,selos:[],st:st()}};
+  const users=[
+    await mk('u-aluno','Lavínia Sousa','Lavínia S.','aluno@demo','sol',120),
+    await mk('u-ti','Carlos Mendes','Carlos (TI)','ti@demo','ti',0),
+    await mk('u-adm','Rita Lima','Rita (Gestão)','gestao@demo','adm',0),
+    await mk('u-maria','Maria Ferreira','Maria F.',null,'sol',210),
+    await mk('u-joao','João Pereira','João P.',null,'sol',180),
+    await mk('u-ana','Ana Costa','Ana C.',null,'sol',95)
+  ];
+  users[0].selos=['detector'];users[0].st.seguidos=3;users[0].st.conf=1;
+  const c=(num,titulo,categoria,local,prioridade,descricao,dono,status,extra)=>Object.assign({num,titulo,categoria,local,prioridade,descricao,dono,status,resp:null,foto:null,criado:t-30*H,atualizado:t-H,fim:null,apoios:[],hist:[],chat:[],conf:false,nota:null,pts10:true},extra);
+  const chamados=[
+    c(151,'Não consigo entrar no portal','Login e senha','Sala de aula','Alta','Desde ontem o portal da escola diz que minha senha está errada.','u-aluno','Em análise',{resp:'u-ti',criado:t-5*H,atualizado:t-4*H,
+      hist:[{t:t-5*H,para:'Aberta',por:'u-aluno'},{t:t-4*H,para:'Em análise',por:'u-ti',coment:'Verificando seu cadastro no portal.'}],
+      chat:[{t:t-4*H,por:'u-ti',txt:'Oi! Já estou verificando seu acesso.'},{t:t-3.8*H,por:'u-aluno',txt:'Valeu! Uso o portal pelo celular.'}]}),
+    c(148,'Projetor da sala 3 não liga','Projetor e som','Sala de aula','Alta','O projetor da sala 3 não liga desde segunda, a luz fica piscando.','u-aluno','Em atendimento',{resp:'u-ti',criado:t-28*H,atualizado:t-2*H,
+      hist:[{t:t-28*H,para:'Aberta',por:'u-aluno'},{t:t-26*H,para:'Em análise',por:'u-ti',coment:'Recebido.'},{t:t-2*H,para:'Em atendimento',por:'u-ti',coment:'Lâmpada nova chegou, troco hoje à tarde.'}]}),
+    c(145,'Wifi da sala 5 caiu','Internet','Sala de aula','Urgente','O wifi da sala 5 caiu de manhã e nenhum celular ou notebook conecta.','u-maria','Aberta',{criado:t-3*H,atualizado:t-3*H,apoios:['u-joao','u-ana'],
+      hist:[{t:t-3*H,para:'Aberta',por:'u-maria'}]}),
+    c(140,'PC 4 do laboratório travando','Computador','Laboratório','Média','O PC 4 do laboratório trava toda vez que abre o navegador.','u-aluno','Concluída',{resp:'u-ti',criado:t-26*H,atualizado:t-20*H,fim:t-20*H,
+      hist:[{t:t-26*H,para:'Aberta',por:'u-aluno'},{t:t-25*H,para:'Em análise',por:'u-ti',coment:'Vou olhar no intervalo.'},{t:t-23*H,para:'Em atendimento',por:'u-ti',coment:'Limpando arquivos temporários.'},{t:t-20*H,para:'Concluída',por:'u-ti',coment:'Memória liberada e navegador atualizado.'}]}),
+    c(138,'Tomada da biblioteca solta','Infraestrutura','Biblioteca','Baixa','A tomada perto da janela da biblioteca está solta da parede.','u-joao','Concluída',{resp:'u-ti',criado:t-50*H,atualizado:t-47*H,fim:t-47*H,conf:true,nota:5,
+      hist:[{t:t-50*H,para:'Aberta',por:'u-joao'},{t:t-49*H,para:'Em análise',por:'u-ti',coment:'Vou verificar.'},{t:t-48*H,para:'Em atendimento',por:'u-ti',coment:'Chamei a manutenção.'},{t:t-47*H,para:'Concluída',por:'u-ti',coment:'Tomada fixada.'},{t:t-46*H,para:'Resolução confirmada',por:'u-joao',coment:'Nota 5'}]})
+  ];
+  return{v:2,users,chamados,categorias:['Internet','Computador','Projetor e som','Login e senha','Infraestrutura','Outro'],ambientes:['Sala de aula','Laboratório','Biblioteca','Pátio','Secretaria','Quadra'],
+    logs:[],lembretes:[],notifs:[{t:t-4*H,para:'u-aluno',txt:'#0151 mudou para Em análise: Verificando seu cadastro no portal.',lido:false},{t:t-2*H,para:'u-aluno',txt:'#0140 foi concluído. Confirme se foi resolvido (+20 pts).',lido:false},{t:t-3*H,para:'u-ti',txt:'Novo chamado #0145: Wifi da sala 5 caiu',lido:false}],
+    sessao:null,view:'inicio',filtro:'Todos',adm:'usuarios',dark:false};
+}
+
+/* ---------- login e cadastro ---------- */
+function trocarAuth(t){$('#boxLogin').hidden=t!=='login';$('#boxCad').hidden=t==='login';$('#lErro').textContent='';$('#cErro').textContent='';(t==='login'?$('#lEmail'):$('#cNome')).focus()}
+async function fazerLogin(e){
+  e.preventDefault();
+  const email=$('#lEmail').value.trim().toLowerCase(),senha=$('#lSenha').value;
+  const u=S.users.find(x=>x.email===email);
+  if(!u||!u.hash||await hashSenha(u.salt,senha)!==u.hash){$('#lErro').textContent='E-mail ou senha incorretos.';log('Falha de login ('+(email||'vazio')+')','—');save();return}
+  entrar(u);
+}
+function demo(k){entrar(user('u-'+k))}
+function entrar(u){S.sessao=u.id;log('Login');save();$('#lSenha').value='';mostrarApp()}
+async function fazerCadastro(e){
+  e.preventDefault();
+  const nome=$('#cNome').value.trim(),email=$('#cEmail').value.trim().toLowerCase(),escola=$('#cEscola').value.trim()||'CETI Teresina',senha=$('#cSenha').value;
+  const erro=letras(nome)<3?'Escreva seu nome.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)?'Digite um e-mail válido.':S.users.some(u=>u.email===email)?'Este e-mail já tem conta. Entre com ele.':senha.length<6?'A senha precisa de pelo menos 6 caracteres.':!$('#cAceite').checked?'Marque que entendeu como seus dados são usados.':'';
+  if(erro){$('#cErro').textContent=erro;return}
+  const p=nome.split(/\s+/),salt=novoSalt();
+  const u={id:'n'+agora(),nome,apelido:(p[0]+(p[1]?' '+p[1][0]+'.':'')).slice(0,20),email,perfil:'sol',escola,salt,hash:await hashSenha(salt,senha),pontos:0,mes:mesAtual(),pontosMes:0,selos:[],st:{seguidos:0,completos:0,apoiosRes:0,conf:0,apoioDia:'',apoioN:0}};
+  S.users.push(u);entrar(u);log('Cadastro de nova conta');save();toast('Conta criada! Bem-vindo(a), '+p[0]+'.');
+  e.target.reset();$('#cEscola').value='CETI Teresina';
+}
+function sair(){log('Logout');S.sessao=null;S.view='inicio';busca='';save();$('#notif').hidden=true;mostrarAuth()}
+function mostrarAuth(){$('#app').hidden=true;$('#auth').hidden=false;trocarAuth('login')}
+function mostrarApp(){
+  const u=me();$('#auth').hidden=true;$('#app').hidden=false;
+  $('#quem').innerHTML=`<b>${esc(u.apelido)}</b><br><span class="muted">${PERFIL[u.perfil]}<br>${esc(u.escola)}</span>`;
+  ir(podeAcessar(u.perfil,S.view)?S.view:'inicio');
+}
+
+/* ---------- navegação ---------- */
+const NAV={inicio:['🏠','Início'],chamados:['📋','Chamados'],novo:['➕','Abrir chamado'],painel:['📊','Painel'],admin:['⚙️','Administração'],guardioes:['🛡️','Guardiões'],perfil:['👤','Meu perfil'],ajuda:['💬','Ajuda']};
+const navNome=(k,u)=>k==='chamados'?(u.perfil==='sol'?'Meus chamados':'Fila da TI'):NAV[k][1];
+function ir(v,manter){
+  const u=me();if(!u)return mostrarAuth();
+  if(!podeAcessar(u.perfil,v)){log('Acesso negado à tela: '+v);save();toast('Acesso bloqueado para o seu perfil.','erro');return}
+  S.view=v;save();
+  const it=PERM[u.perfil];
+  $('#nav').innerHTML=it.map(k=>`<button class="nav ${k===v?'on':''}" ${k===v?'aria-current="page"':''} onclick="ir('${k}')"><span aria-hidden="true">${NAV[k][0]}</span>${navNome(k,u)}</button>`).join('');
+  $('#bnav').innerHTML=it.filter(k=>k!=='novo').map(k=>`<button class="${k===v?'on':''}" ${k===v?'aria-current="page"':''} onclick="ir('${k}')"><span aria-hidden="true">${NAV[k][0]}</span>${k==='chamados'&&u.perfil!=='sol'?'Fila':NAV[k][1].split(' ')[0]}</button>`).join('');
+  $('#fab').hidden=v==='novo';
+  $('#titulo').textContent=v==='inicio'?'Olá, '+u.apelido.split(' ')[0]+'!':v==='chamados'?navNome(v,u):NAV[v][1]==='Guardiões'?'Guardiões da Escola':v==='painel'?'Painel da gestão':NAV[v][1];
+  $('#view').innerHTML=VIEWS[v](u);
+  if(AFTER[v])AFTER[v](u);
+  atualizarBadge();
+  if(!manter){window.scrollTo(0,0);$('#titulo').focus({preventScroll:true})}
+}
+
+/* ---------- componentes ---------- */
+const chip=s=>`<span class="st" style="background:${COR[s]||'#eee'};color:${s==='Concluída'?'#fff':'#14121F'}">${esc(s)}</span>`;
+function pct(s){return {'Aberta':10,'Em análise':40,'Aguardando solicitante':40,'Em atendimento':70,'Concluída':100,'Cancelada':100}[s]||0}
+const barra=c=>c.status==='Cancelada'?'':`<span class="bar" aria-hidden="true"><i style="width:${pct(c.status)}%"></i></span>`;
+function cardChamado(c,u){
+  const n=c.apoios.length+1;
+  return `<button class="item" onclick="abrir(${c.num})"><span class="row"><b>${numTxt(c.num)} · ${esc(c.titulo)}</b>${chip(c.status)}</span>
+  <span class="meta">${esc(c.local)} · ${esc(c.categoria)} · ${esc(c.prioridade)}${n>1?` · 👥 ${n} pessoas`:''}${u.perfil!=='sol'?` · Resp.: ${c.resp?esc(nomeU(c.resp)):'<b>sem responsável</b>'}`:''}${c.dono===u.id&&c.status==='Concluída'&&!c.conf?' · <b>Confirme a resolução</b>':''}</span>${barra(c)}</button>`;
+}
+const aviso=()=>`<section class="card" style="background:var(--am);color:#14121F"><div class="row"><span><b>Aviso da escola</b><br>Manutenção no laboratório amanhã, 8h às 10h.</span><button class="btn sm" style="background:#fff;color:#14121F" onclick="ir('ajuda')">Ver calendário</button></div></section>`;
+const ATALHOS=[{ic:'📶',t:'Wifi caiu',cat:'Internet',d:'O wifi caiu e ninguém consegue conectar. Começou hoje.',cor:'#FFE24A'},{ic:'💻',t:'PC travou',cat:'Computador',d:'O computador travou e não responde ao mouse nem ao teclado.',cor:'#00E5C7'},{ic:'🔑',t:'Esqueci a senha',cat:'Login e senha',d:'Não consigo entrar no portal da escola, esqueci a senha.',cor:'#FF9ED6'},{ic:'❓',t:'Outro problema',cat:'',d:'',cor:'#fff'}];
+const kpi=(v,l,bg)=>`<div class="card kpi" style="background:${bg}"><b>${v}</b>${l}</div>`;
+function barras(pares,cores){const max=Math.max(1,...pares.map(p=>p[1]));return `<div class="barras">${pares.map(([k,n])=>`<div class="r"><span>${esc(k)}</span><span class="t"><i style="width:${n/max*100}%;background:${(cores&&cores[k])||'var(--tq)'}"></i></span><b>${n}</b></div>`).join('')}</div>`}
+
+/* ---------- telas ---------- */
+const VIEWS={
+inicio(u){
+  if(u.perfil==='sol'){
+    const meus=S.chamados.filter(c=>c.dono===u.id&&(!FINAL(c.status)||(c.status==='Concluída'&&!c.conf))).sort((a,b)=>b.atualizado-a.atualizado);
+    const escola=S.chamados.filter(c=>!FINAL(c.status)).sort((a,b)=>b.apoios.length-a.apoios.length).slice(0,3);
+    checkMes(u);
+    return `<section class="hero"><div><h2>Viu um problema na escola?</h2><p>Registre em 30 segundos e acompanhe até resolver.</p><button class="btn am big" onclick="ir('novo')">+ Abrir chamado</button></div><div class="caju" aria-hidden="true">🍊</div></section>
+    <section><h3>Atalhos rápidos</h3><div class="atalhos">${ATALHOS.map((a,i)=>`<button class="atalho" style="background:${a.cor}" onclick="atalho(${i})"><span class="ic" aria-hidden="true">${a.ic}</span><b>${a.t}</b><small>${i<3?'Já vem preenchido':'Conte pra gente'}</small></button>`).join('')}</div></section>
+    <div class="grid2">
+      <section class="card"><div class="row"><h3>Em andamento</h3><button class="link" onclick="ir('chamados')">Ver todos</button></div>${meus.length?meus.map(c=>cardChamado(c,u)).join(''):'<p class="muted">Nenhum chamado aberto. Tudo certo por aqui ✨</p>'}</section>
+      <section class="card pts"><h3>Guardiões da Escola</h3><div class="big">${u.pontosMes} pts</div><p>${posTexto(u)}</p><button class="btn" onclick="ir('guardioes')">Ver ranking</button></section>
+    </div>
+    <section class="card"><h3>Problemas na escola agora</h3><p class="muted">Tem o mesmo problema? Apoie em vez de abrir outro.</p>${escola.map(c=>`<div class="row line"><span><b>${esc(c.titulo)}</b><br><small class="muted">${esc(c.local)} · 👥 ${c.apoios.length+1} ${c.apoios.length?'pessoas':'pessoa'} · ${esc(c.status)}</small></span>${c.dono===u.id?'<small class="muted">Seu chamado</small>':c.apoios.includes(u.id)?'<small class="muted">Você apoiou ✓</small>':`<button class="btn sm pri" onclick="apoiar(${c.num})">Tô com esse problema também</button>`}</div>`).join('')||'<p class="muted">Nenhum problema aberto agora.</p>'}</section>
+    ${aviso()}`;
+  }
+  const ab=S.chamados.filter(c=>!FINAL(c.status));
+  const fila=[...ab].sort((a,b)=>PRIOR.indexOf(a.prioridade)-PRIOR.indexOf(b.prioridade)||b.apoios.length-a.apoios.length).slice(0,5);
+  return `<div class="kpis">${kpi(ab.length,'Na fila','#EDE7FF')}${kpi(ab.filter(c=>!c.resp).length,'Sem responsável','#FFE24A')}${kpi(ab.filter(c=>c.status==='Aguardando solicitante').length,'Aguardando aluno','#FF9ED6')}${kpi(ab.filter(c=>c.resp===u.id).length,'Comigo','#00E5C7')}</div>
+  <section class="card"><div class="row"><h3>Próximos da fila</h3><button class="link" onclick="ir('chamados')">Ver fila completa</button></div><p class="muted">Ordem: prioridade, depois quantas pessoas têm o problema.</p>${fila.map(c=>cardChamado(c,u)).join('')||'<p class="muted">Fila vazia. 🎉</p>'}</section>${aviso()}`;
+},
+chamados(u){
+  return `<div><label for="busca" class="sr">Buscar chamado</label><input id="busca" placeholder="🔍 Buscar por título, número ou local" value="${esc(busca)}" oninput="listar(this.value)"></div>
+  <div class="filtros" role="group" aria-label="Filtrar por status">${['Todos',...ST].map(s=>`<button class="fil ${S.filtro===s?'on':''}" aria-pressed="${S.filtro===s}" onclick="filtrar('${s}')">${s}</button>`).join('')}</div>
+  <p class="muted" style="margin:0">${u.perfil==='sol'?'Só você, a TI e a gestão veem seus chamados.':'Toque em um chamado para atribuir, mudar o status ou responder.'}</p>
+  <div id="lista"></div>`;
+},
+novo(u){
+  const op=l=>l.map(x=>`<option>${esc(x)}</option>`).join('');
+  return `<section class="card" style="max-width:720px">
+  <form onsubmit="enviarNovo(event)" novalidate>
+    <p class="muted" style="margin-top:0">Onde, o quê e desde quando. Pronto!</p>
+    <label for="nTitulo">Título *</label><input id="nTitulo" maxlength="80" placeholder="Ex: Wifi da sala 5 caiu" oninput="dica()">
+    <div class="grid2" style="gap:0 12px"><div><label for="nCat">Categoria *</label><select id="nCat" onchange="dica()"><option value="">Escolha</option>${op(S.categorias)}</select></div>
+    <div><label for="nLocal">Local *</label><select id="nLocal" onchange="dica()"><option value="">Escolha</option>${op(S.ambientes)}</select></div></div>
+    <label for="nPri">Prioridade</label><select id="nPri" aria-describedby="nPriD">${PRIOR.slice().reverse().map(p=>`<option ${p==='Média'?'selected':''}>${p}</option>`).join('')}</select><small id="nPriD" class="muted">Urgente só se o problema trava a aula.</small>
+    <label for="nDesc">Descrição *</label><textarea id="nDesc" rows="4" maxlength="600" placeholder="O que aconteceu? Desde quando?" oninput="dica()"></textarea>
+    <div class="stickers" aria-label="Stickers">${STICKERS.map((s,i)=>`<button type="button" class="stk" onclick="sticker(${i})">${s}</button>`).join('')}</div>
+    <label for="nFoto">Foto (opcional)</label><input id="nFoto" type="file" accept="image/*" aria-describedby="nFotoD" onchange="lerFoto(event)"><small id="nFotoD" class="muted">Não fotografe pessoas.</small><div id="nPrev"></div>
+    <p id="nDica" class="dica" aria-live="polite"></p><p id="nErro" class="erro" role="alert"></p>
+    <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn pri big" type="submit">Enviar chamado</button><button type="button" class="btn" onclick="limparNovo()">Limpar</button></div>
+  </form></section>`;
+},
+guardioes(u){
+  const r=ranking(),top=r.slice(0,3),p=r.indexOf(u)+1;
+  return `<section class="card"><h2>Ranking do mês</h2><p class="muted">Pontos por relatos bons e por ajudar a escola. Abrir muitos chamados não dá ponto.</p>
+  <div class="podio">${top.map((x,i)=>`<div class="pod p${i+1}"><span class="med" aria-hidden="true">${['🥇','🥈','🥉'][i]}</span><b>${esc(x.apelido)}${x.id===u.id?' (você)':''}</b><span>${x.pontosMes} pts</span><span class="sr">${i+1}º lugar</span></div>`).join('')}</div>
+  ${u.perfil==='sol'?`<p class="voce">Você está em <b>${p}º</b> com <b>${u.pontosMes} pts</b>. ${p>1?`Faltam <b>${r[p-2].pontosMes-u.pontosMes+1} pts</b> para subir.`:'Você lidera! 🏆'}</p>`:'<p class="voce">Equipe de TI e gestão não participam do ranking.</p>'}
+  <small class="muted">Só apelidos aparecem. O ranking zera todo mês. Inclui dados de demonstração.</small></section>
+  <section class="card"><h3>Como ganhar pontos</h3><ul class="regras"><li><b>+10</b>Relato completo: título, local, categoria e descrição</li><li><b>+15</b>Tô com esse problema também</li><li><b>+20</b>Confirmar que foi resolvido e avaliar</li><li class="neg"><b>−5</b>Chamado duplicado ou vazio</li></ul>
+  ${u.perfil==='sol'?'<button class="btn" style="margin-top:12px" onclick="ir(\'perfil\')">Ver meus selos</button>':''}</section>`;
+},
+perfil(u){
+  const prog={detector:u.selos.includes('detector')?'':'Relate um problema que outros também têm',relato:Math.min(u.st.seguidos,5)+'/5 relatos',mentor:Math.min(u.st.apoiosRes,10)+'/10 apoios',guardiao:Math.min(u.pontos,200)+'/200 pts · '+Math.min(u.st.conf,3)+'/3 confirmações'};
+  return `<section class="card"><h2>${esc(u.nome)}</h2><p class="muted">${PERFIL[u.perfil]} · ${esc(u.escola)}${u.email?' · '+esc(u.email):''}</p>
+  <form class="row" style="align-items:flex-end" onsubmit="salvarApelido(event)"><div style="flex:1"><label for="pApelido">Apelido (aparece no ranking)</label><input id="pApelido" maxlength="20" value="${esc(u.apelido)}"></div><button class="btn">Salvar</button></form></section>
+  ${u.perfil==='sol'?`<section class="card"><div class="row"><h3>Meus selos</h3><b>${u.pontos} pts no total</b></div><div class="selos">${Object.entries(SELOS).map(([k,s])=>`<div class="selo ${u.selos.includes(k)?'on':''}"><span class="ic" aria-hidden="true">${s.ic}</span><b>${s.nome}</b><small>${s.crit}</small><small><b>${u.selos.includes(k)?'Conquistado ✓':prog[k]}</b></small></div>`).join('')}</div></section>`:''}
+  <section class="card"><h3>Meus dados (LGPD)</h3><p>Guardamos só nome, apelido, e-mail, escola e seus chamados. Seus chamados são vistos por você, pela TI e pela gestão. A senha fica guardada só como código (hash), nunca como texto.</p>
+  <div class="row" style="justify-content:flex-start;margin-top:10px"><button class="btn" onclick="sair()">Sair da conta</button>${u.id.startsWith('u-')?'<small class="muted">Contas demo não podem ser excluídas.</small>':'<button class="btn perigo" onclick="pedirExclusao()">Excluir minha conta</button>'}</div></section>`;
+},
+painel(u){
+  const cs=S.chamados,concl=cs.filter(c=>c.status==='Concluída'&&c.fim),av=cs.filter(c=>c.nota);
+  const media=concl.length?fmtDur(concl.reduce((s,c)=>s+(c.fim-c.criado),0)/concl.length):'—';
+  const sat=av.length?(av.reduce((s,c)=>s+c.nota,0)/av.length).toFixed(1)+' ★':'—';
+  return `<div class="kpis">${kpi(cs.length,'Total de chamados','#EDE7FF')}${kpi(cs.filter(c=>!FINAL(c.status)).length,'Em aberto','#FFE24A')}${kpi(cs.filter(c=>c.status==='Concluída').length,'Concluídos','#00E5C7')}${kpi(media,'Tempo médio de resolução','#FF9ED6')}${kpi(sat,'Satisfação média','#fff')}</div>
+  <div class="grid2"><section class="card"><h3>Por status</h3>${barras(ST.map(s=>[s,cs.filter(c=>c.status===s).length]),COR)}</section>
+  <section class="card"><h3>Por categoria</h3>${barras(S.categorias.map(k=>[k,cs.filter(c=>c.categoria===k).length]))}</section></div>
+  <section class="card row"><span><b>Relatório completo</b><br><span class="muted">Planilha com todos os chamados (abre no Excel).</span></span><button class="btn pri" onclick="exportar()">Baixar CSV</button></section>`;
+},
+admin(u){
+  const tabs={usuarios:'Usuários',categorias:'Categorias',ambientes:'Ambientes',seguranca:'Registro de segurança',apresentacao:'Modo apresentação'};
+  const lista=k=>`<p class="muted">Aparecem no formulário de novo chamado.</p><div class="tags">${S[k].map((x,i)=>`<span class="tagx">${esc(x)}<button aria-label="Remover ${esc(x)}" onclick="remItem('${k}',${i})">✕</button></span>`).join('')}</div><form class="row" style="flex-wrap:nowrap" onsubmit="addItem(event,'${k}')"><label for="add-${k}" class="sr">Novo item</label><input id="add-${k}" maxlength="30" placeholder="Novo item"><button class="btn pri">Adicionar</button></form>`;
+  const corpo={
+    usuarios:()=>`<div style="overflow-x:auto"><table><thead><tr><th>Apelido</th><th>E-mail</th><th>Perfil</th></tr></thead><tbody>${S.users.map(x=>`<tr><td>${esc(x.apelido)}</td><td>${x.email?esc(x.email):'<i class="muted">exemplo</i>'}</td><td>${x.email&&x.id!==u.id?`<label class="sr" for="pf-${x.id}">Perfil de ${esc(x.apelido)}</label><select id="pf-${x.id}" onchange="mudarPerfil('${x.id}',this.value)">${Object.entries(PERFIL).map(([k,n])=>`<option value="${k}" ${x.perfil===k?'selected':''}>${n}</option>`).join('')}</select>`:PERFIL[x.perfil]+(x.id===u.id?' (você)':'')}</td></tr>`).join('')}</tbody></table></div>`,
+    categorias:()=>lista('categorias'),ambientes:()=>lista('ambientes'),
+    seguranca:()=>`<p class="muted">Logins, falhas de login, acessos negados e mudanças de status.</p><div style="overflow-x:auto"><table><thead><tr><th>Quando</th><th>Quem</th><th>Evento</th></tr></thead><tbody>${S.logs.slice(-60).reverse().map(l=>`<tr><td>${hora(l.t)}</td><td>${esc(l.quem)}</td><td>${esc(l.evento)}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">Nada registrado ainda.</td></tr>'}</tbody></table></div>`,
+    apresentacao:()=>`<p>Testes das regras de segurança, para mostrar na apresentação.</p><button class="btn pri" onclick="rodarTestes()">Rodar testes</button><ul class="testes" id="testes"></ul>
+    <hr style="border:0;border-top:1.5px solid var(--soft);margin:16px 0"><p class="muted">Apaga tudo e volta aos dados de demonstração.</p><button class="btn perigo" onclick="pedirReset()">Restaurar dados de demonstração</button>`
+  };
+  return `<div class="subtabs" role="group" aria-label="Seções">${Object.entries(tabs).map(([k,n])=>`<button class="fil ${S.adm===k?'on':''}" aria-pressed="${S.adm===k}" onclick="abaAdm('${k}')">${n}</button>`).join('')}</div><section class="card">${corpo[S.adm]()}</section>`;
+},
+ajuda(u){
+  const mine=S.lembretes.filter(l=>l.user===u.id);
+  return `<div class="grid2"><section class="card"><h3>Calendário da escola</h3><ul class="regras"><li>📚 Laboratório livre: seg e qua, 14h–16h</li><li>🛠️ Manutenção do laboratório: amanhã, 8h–10h</li><li>🎓 Aulão ENEM: sexta, 15h</li>${mine.map(l=>`<li class="row">📌 ${esc(l.txt)}<button class="btn sm" aria-label="Excluir lembrete" onclick="remLembrete(${l.id})">✕</button></li>`).join('')}</ul>
+  <form class="row" style="flex-wrap:nowrap;margin-top:10px" onsubmit="addLembrete(event)"><label for="lemb" class="sr">Novo lembrete</label><input id="lemb" maxlength="80" placeholder="Ex: Levar cabo HDMI amanhã"><button class="btn am">Adicionar</button></form></section>
+  <section class="card"><h3>Perguntas frequentes</h3>
+  <details><summary>Como acompanho meu pedido?</summary><p>Em Meus chamados, toque no chamado. Status, histórico e chat ficam lá.</p></details>
+  <details><summary>Quem vê meu chamado?</summary><p>Só você, a TI e a gestão. Outros alunos veem apenas título, local e quantas pessoas têm o problema.</p></details>
+  <details><summary>O que é "Tô com esse problema também"?</summary><p>Você apoia um chamado que já existe em vez de abrir outro igual. Aumenta a prioridade e vale +15 pts.</p></details>
+  <details><summary>Esqueci minha senha</summary><p>Fale com a gestão da escola. No protótipo, use as contas demo.</p></details>
+  <details><summary>Qual o caminho de um chamado?</summary><p>Aberta → Em análise → Em atendimento → Concluída. A TI também pode marcar Aguardando solicitante (quando precisa de mais informação) ou Cancelada.</p></details>
+  <details><summary>Sobre o protótipo</summary><p>Projeto Integrador do Técnico em Desenvolvimento de Sistemas (CETI Teresina). Os dados ficam só neste navegador (localStorage), sem servidor. Por isso alguém com conhecimento técnico consegue alterar dados pelo console. Próxima etapa: banco de dados e login no servidor.</p></details>
+  </section></div>`;
+}};
+const AFTER={
+  chamados(){listar(busca)},
+  novo(){if(pre){$('#nTitulo').value=pre.t;$('#nCat').value=pre.cat;$('#nDesc').value=pre.d;pre=null;$('#nLocal').focus()}dica()}
+};
+
+/* ---------- ações: lista ---------- */
+function listar(q){
+  busca=q||'';const u=me(),t=busca.toLowerCase();
+  const base=u.perfil==='sol'?S.chamados.filter(c=>c.dono===u.id):S.chamados;
+  const l=base.filter(c=>(S.filtro==='Todos'||c.status===S.filtro)&&(!t||(c.titulo+' '+numTxt(c.num)+' '+c.local+' '+c.categoria).toLowerCase().includes(t))).sort((a,b)=>b.atualizado-a.atualizado);
+  $('#lista').innerHTML=l.length?l.map(c=>cardChamado(c,u)).join(''):`<div class="card"><p>Nenhum chamado encontrado.</p>${S.filtro!=='Todos'||busca?'<button class="btn sm" onclick="limparFiltros()">Limpar filtros</button>':`<button class="btn pri sm" onclick="ir('novo')">+ Abrir chamado</button>`}</div>`;
+}
+function filtrar(s){S.filtro=s;ir('chamados',true)}
+function limparFiltros(){S.filtro='Todos';busca='';ir('chamados',true)}
+
+/* ---------- ações: novo chamado ---------- */
+function atalho(i){const a=ATALHOS[i];pre={t:i<3?a.t:'',cat:a.cat,d:a.d};ir('novo')}
+function sticker(i){const d=$('#nDesc');d.value=(d.value+' '+STICKERS[i]).trim();dica()}
+function dica(){
+  const c={titulo:$('#nTitulo').value,local:$('#nLocal').value,categoria:$('#nCat').value,descricao:$('#nDesc').value};
+  const falta=[letras(c.titulo)<5&&'título',!c.categoria&&'categoria',!c.local&&'local',letras(semSticker(c.descricao))<30&&'descrição mais detalhada'].filter(Boolean);
+  $('#nDica').textContent=falta.length?'Para relato completo (+10 pts), falta: '+falta.join(', ')+'.':'✅ Relato completo: +10 pts ao enviar.';
+}
+function lerFoto(e){
+  const f=e.target.files[0];fotoTmp=null;$('#nPrev').innerHTML='';
+  if(!f)return;if(!f.type.startsWith('image/')){toast('Escolha um arquivo de imagem.','erro');e.target.value='';return}
+  const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{const k=Math.min(1,640/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);fotoTmp=cv.toDataURL('image/jpeg',.6);URL.revokeObjectURL(url);$('#nPrev').innerHTML=`<img class="foto" src="${fotoTmp}" alt="Prévia da foto anexada">`};
+  img.onerror=()=>toast('Não consegui ler essa imagem.','erro');img.src=url;
+}
+function limparNovo(){['#nTitulo','#nDesc','#nCat','#nLocal','#nFoto'].forEach(s=>$(s).value='');$('#nPri').value='Média';fotoTmp=null;$('#nPrev').innerHTML='';$('#nErro').textContent='';dica()}
+const palavras=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!['nao','com','para','que','dos','das','esta','sala','muito'].includes(w));
+function acharDuplicado(titulo,local){
+  const a=palavras(titulo);if(!a.length)return null;
+  return S.chamados.find(c=>!FINAL(c.status)&&c.local===local&&(()=>{const b=palavras(c.titulo),n=a.filter(w=>b.includes(w)).length;return n>=Math.min(2,a.length)})());
+}
+function enviarNovo(e){
+  e.preventDefault();
+  const t=$('#nTitulo').value.trim(),d=$('#nDesc').value.trim(),cat=$('#nCat').value,loc=$('#nLocal').value;
+  const erro=validarChamado(t,d)||(!cat?'Escolha a categoria.':!loc?'Escolha o local.':'');
+  $('#nErro').textContent=erro;if(erro){toast(erro,'erro');return}
+  const dup=acharDuplicado(t,loc),u=me();
+  if(dup){
+    const n=dup.apoios.length+1;
+    abrirModal(`<div class="row"><h2>Já existe um chamado parecido</h2><button class="x" onclick="fechar()" aria-label="Fechar">✕</button></div>
+    <div class="box"><b>${numTxt(dup.num)} · ${esc(dup.titulo)}</b><br><span class="muted">${esc(dup.local)} · 👥 ${n} ${n>1?'pessoas':'pessoa'} · ${esc(dup.status)}</span></div>
+    ${dup.dono===u.id?`<p>Você já abriu esse chamado.</p><div class="row" style="justify-content:flex-start"><button class="btn pri" onclick="abrir(${dup.num})">Ver meu chamado</button></div>`
+    :dup.apoios.includes(u.id)?`<p>Você já apoiou esse chamado. Acompanhe por ele.</p><button class="btn" onclick="fechar()">Ok</button>`
+    :`<p class="muted">${u.perfil==='sol'?'Apoiar vale +15 pts. Abrir outro igual tira 5 pts.':'Considere responder no chamado existente.'}</p><div class="row" style="justify-content:flex-start">${u.perfil==='sol'?`<button class="btn pri" onclick="apoiar(${dup.num});fechar()">Apoiar esse chamado</button>`:''}<button class="btn" onclick="criarChamado(true);fechar()">Abrir mesmo assim${u.perfil==='sol'?' (−5)':''}</button></div>`}`);
+    return;
+  }
+  criarChamado(false);
+}
+function criarChamado(duplicado){
+  const u=me(),t=agora(),num=Math.max(150,...S.chamados.map(c=>c.num))+1;
+  const c={num,titulo:$('#nTitulo').value.trim(),categoria:$('#nCat').value,local:$('#nLocal').value,prioridade:$('#nPri').value,descricao:$('#nDesc').value.trim(),dono:u.id,status:'Aberta',resp:null,foto:fotoTmp,criado:t,atualizado:t,fim:null,apoios:[],hist:[{t,para:'Aberta',por:u.id}],chat:[],conf:false,nota:null,pts10:false};
+  let msg='Chamado '+numTxt(num)+' enviado! A TI já foi avisada.';
+  if(duplicado){addPts(u,-5);c.duplicado=true;if(u.perfil==='sol')msg+=' (−5 pts: duplicado)'}
+  else if(relatoCompleto(c)){c.pts10=true;addPts(u,10);u.st.seguidos++;u.st.completos++;if(u.perfil==='sol')msg+=' +10 pts!'}
+  else u.st.seguidos=0;
+  checarSelos(u);
+  S.chamados.unshift(c);
+  equipe().filter(x=>x.id!==u.id).forEach(x=>notif(x.id,`Novo chamado ${numTxt(num)}: ${c.titulo}`));
+  log('Chamado '+numTxt(num)+' aberto');fotoTmp=null;save();toast(msg);
+  S.filtro='Todos';busca='';ir('chamados');
+}
+
+/* ---------- ações: apoio ---------- */
+function apoiar(num){
+  const u=me(),c=cham(num);
+  if(u.perfil!=='sol')return toast('Só alunos apoiam chamados.','erro');
+  if(!c||FINAL(c.status))return toast('Esse chamado já foi encerrado.','erro');
+  if(c.dono===u.id||c.apoios.includes(u.id))return toast('Você já participa desse chamado.');
+  if(u.st.apoioDia!==hoje()){u.st.apoioDia=hoje();u.st.apoioN=0}
+  if(u.st.apoioN>=3)return toast('Limite de 3 apoios por dia. Volte amanhã!','erro');
+  c.apoios.push(u.id);c.atualizado=agora();u.st.apoioN++;addPts(u,15);
+  notif(c.dono,`Mais uma pessoa tem o problema do ${numTxt(num)} (${c.apoios.length+1} no total).`);
+  if(c.apoios.length>=3)selo(user(c.dono),'detector');
+  save();toast('+15 pts! Seu apoio aumenta a prioridade.');ir(S.view,true);
+}
+
+/* ---------- ações: detalhe do chamado ---------- */
+const dlg=$('#dlg');
+function abrirModal(html){$('#dlgBody').innerHTML=html;if(!dlg.open)dlg.showModal()}
+function fechar(){if(dlg.open)dlg.close()}
+dlg.addEventListener('close',()=>{if(me())ir(S.view,true)});
+function abrir(num){
+  const u=me(),c=cham(num);if(!c)return;
+  if(u.perfil==='sol'&&c.dono!==u.id){log('Acesso negado ao chamado '+numTxt(num));save();return toast('Você só pode abrir os seus chamados.','erro')}
+  abrirModal(detalhe(c,u));
+}
+function detalhe(c,u){
+  const ti=podeEditarStatus(u.perfil),n=c.apoios.length+1;
+  const acoes=ti&&!FINAL(c.status)?`<form class="box" onsubmit="mudarStatus(event,${c.num})"><h3>Atualizar chamado</h3>
+    <div class="grid2" style="gap:0 12px"><div><label for="resp">Responsável</label><select id="resp"><option value="">Sem responsável</option>${equipe().map(x=>`<option value="${x.id}" ${c.resp===x.id?'selected':''}>${esc(x.apelido)}</option>`).join('')}</select></div>
+    <div><label for="novoSt">Novo status</label><select id="novoSt"><option value="">Manter (${esc(c.status)})</option>${FLUXO[c.status].map(s=>`<option>${s}</option>`).join('')}</select></div></div>
+    <label for="coment">Comentário *</label><textarea id="coment" rows="2" maxlength="300" placeholder="Ex: Técnico a caminho da sala 5"></textarea>
+    <label class="chk"><input type="checkbox" id="dup"> <span>Se cancelar: marcar como duplicado (−5 pts para quem abriu)</span></label>
+    <button class="btn pri" style="margin-top:10px">Salvar</button></form>`:'';
+  const confirmar=c.dono===u.id&&c.status==='Concluída'&&!c.conf?`<form class="box" onsubmit="confirmar(event,${c.num})"><h3>Foi resolvido?</h3>
+    <label for="nota">Avalie o atendimento</label><select id="nota"><option value="5">★★★★★ Ótimo</option><option value="4">★★★★ Bom</option><option value="3">★★★ Ok</option><option value="2">★★ Ruim</option><option value="1">★ Péssimo</option></select>
+    <label for="aval">Comentário (opcional)</label><input id="aval" maxlength="200">
+    <button class="btn pri" style="margin-top:10px">Confirmar resolução · +20 pts</button></form>`:'';
+  return `<div class="row" style="flex-wrap:nowrap;align-items:flex-start"><h2>${numTxt(c.num)} · ${esc(c.titulo)}</h2><button class="x" onclick="fechar()" aria-label="Fechar">✕</button></div>
+  <p>${chip(c.status)}</p>${barra(c)}
+  <p class="meta">${esc(c.local)} · ${esc(c.categoria)} · ${esc(c.prioridade)}${n>1?` · 👥 ${n} pessoas`:''}<br>Aberto por ${esc(nomeU(c.dono))} em ${hora(c.criado)} · Responsável: ${c.resp?esc(nomeU(c.resp)):'nenhum'}</p>
+  <p>${esc(c.descricao)}</p>
+  ${c.foto&&String(c.foto).startsWith('data:image/')?`<img class="foto" src="${c.foto}" alt="Foto do problema">`:''}
+  ${c.conf?`<p><b>Avaliação:</b> ${'★'.repeat(c.nota)}${'☆'.repeat(5-c.nota)}</p>`:''}
+  ${acoes}${confirmar}
+  <h3 style="margin-top:16px">Histórico</h3><ol class="tl">${c.hist.map(h=>`<li><b>${esc(h.para)}</b> · ${hora(h.t)} · ${esc(nomeU(h.por))}${h.coment?`<br><span class="muted">${esc(h.coment)}</span>`:''}</li>`).join('')}</ol>
+  <h3 style="margin-top:16px">Chat com a TI</h3><div class="chat" id="chat">${c.chat.map(m=>`<div class="msg ${m.por===u.id?'eu':''}"><small><b>${esc(nomeU(m.por))}</b> · ${hora(m.t)}</small><br>${esc(m.txt)}</div>`).join('')||'<p class="muted" style="margin:0">Nenhuma mensagem ainda.</p>'}</div>
+  ${c.status!=='Cancelada'?`<form class="row" style="flex-wrap:nowrap" onsubmit="enviarChat(event,${c.num})"><label for="msg" class="sr">Mensagem</label><input id="msg" maxlength="500" placeholder="Escreva uma mensagem"><button class="btn pri">Enviar</button></form>`:''}`;
+}
+function rerender(c){abrirModal(detalhe(c,me()));const ch=$('#chat');if(ch)ch.scrollTop=ch.scrollHeight}
+function mudarStatus(e,num){
+  e.preventDefault();const u=me(),c=cham(num);
+  if(!podeEditarStatus(u.perfil)){log('Tentativa negada de mudar status '+numTxt(num));save();return toast('Só a equipe de TI muda o status.','erro')}
+  const novo=$('#novoSt').value,resp=$('#resp').value,coment=$('#coment').value.trim(),t=agora();
+  if(!coment)return toast('Escreva um comentário explicando a mudança.','erro');
+  if(novo&&!podeMudar(c.status,novo)){log(`Transição inválida bloqueada: ${c.status} → ${novo}`);save();return toast('Transição inválida: siga o fluxo oficial.','erro')}
+  const dono=user(c.dono);
+  if(resp!==(c.resp||'')){c.resp=resp||null;c.hist.push({t,para:'Responsável: '+(resp?nomeU(resp):'nenhum'),por:u.id})}
+  if(novo){
+    const de=c.status;c.status=novo;c.hist.push({t,para:novo,por:u.id,coment});
+    log(`Status ${numTxt(num)}: ${de} → ${novo}`);notif(c.dono,`${numTxt(num)} mudou para ${novo}: ${coment}`);
+    if(novo==='Aguardando solicitante'&&c.pts10&&dono){addPts(dono,-10);c.pts10=false;dono.st.seguidos=0}
+    if(novo==='Concluída'){c.fim=t;c.apoios.forEach(id=>{const a=user(id);if(a){a.st.apoiosRes++;checarSelos(a);notif(id,`O problema "${c.titulo}" que você apoiou foi resolvido!`)}})}
+    if(novo==='Cancelada'&&$('#dup').checked&&!c.duplicado){addPts(dono,-5);c.duplicado=true}
+  }else{c.hist.push({t,para:'Comentário',por:u.id,coment});notif(c.dono,`${u.apelido} comentou no ${numTxt(num)}: ${coment}`)}
+  c.atualizado=t;save();toast('Chamado atualizado.');rerender(c);
+}
+function confirmar(e,num){
+  e.preventDefault();const u=me(),c=cham(num);
+  if(c.dono!==u.id||c.status!=='Concluída'||c.conf)return;
+  c.conf=true;c.nota=+$('#nota').value;const txt=$('#aval').value.trim();
+  c.hist.push({t:agora(),para:'Resolução confirmada',por:u.id,coment:'Nota '+c.nota+(txt?' · '+txt:'')});
+  u.st.conf++;addPts(u,20);if(c.resp)notif(c.resp,`${u.apelido} confirmou a resolução do ${numTxt(num)} (nota ${c.nota}).`);
+  c.atualizado=agora();save();toast('+20 pts! Obrigado por confirmar.');rerender(c);
+}
+function enviarChat(e,num){
+  e.preventDefault();const u=me(),c=cham(num),txt=$('#msg').value.trim();if(!txt)return;
+  c.chat.push({t:agora(),por:u.id,txt});c.atualizado=agora();
+  if(u.id===c.dono)(c.resp?[c.resp]:equipe().map(x=>x.id)).forEach(id=>notif(id,`Nova mensagem no ${numTxt(num)}: ${txt.slice(0,60)}`));
+  else notif(c.dono,`${u.apelido} respondeu no ${numTxt(num)}: ${txt.slice(0,60)}`);
+  save();rerender(c);$('#msg').focus();
+}
+
+/* ---------- notificações e tema ---------- */
+function minhas(){return S.notifs.filter(n=>n.para===S.sessao)}
+function atualizarBadge(){const n=minhas().filter(x=>!x.lido).length,b=$('#badge');b.hidden=!n;b.textContent=n;$('#bSino').setAttribute('aria-label',n?`Notificações: ${n} novas`:'Notificações')}
+function toggleNotif(){
+  const p=$('#notif'),abrir=p.hidden;p.hidden=!abrir;$('#bSino').setAttribute('aria-expanded',abrir);
+  if(!abrir)return;
+  const l=minhas().slice(-8).reverse();
+  p.innerHTML=`<div class="row"><b>Notificações</b><button class="x" aria-label="Fechar notificações" onclick="toggleNotif()">✕</button></div><ul>${l.map(n=>`<li class="${n.lido?'':'nova'}">${esc(n.txt)}<br><small class="muted">${hora(n.t)}</small></li>`).join('')||'<li class="muted">Nada por enquanto.</li>'}</ul>${l.some(n=>!n.lido)?'<button class="btn sm pri" onclick="lerTodas()">Marcar como lidas</button>':''}`;
+}
+function lerTodas(){minhas().forEach(n=>n.lido=true);save();atualizarBadge();$('#notif').hidden=true}
+function aplicarTema(){document.documentElement.dataset.theme=S.dark?'dark':'light'}
+function toggleDark(){S.dark=!S.dark;aplicarTema();save()}
+
+/* ---------- perfil, admin, ajuda ---------- */
+function salvarApelido(e){
+  e.preventDefault();const v=$('#pApelido').value.trim();
+  if(v.length<2||v.includes('@'))return toast('Apelido com 2 a 20 caracteres, sem e-mail.','erro');
+  me().apelido=v;save();toast('Apelido salvo.');mostrarApp();
+}
+function pedirExclusao(){abrirModal(`<h2>Excluir sua conta?</h2><p>Isso apaga sua conta, seus chamados e seus pontos. Não dá para desfazer.</p><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn perigo" onclick="excluirConta()">Excluir definitivamente</button><button class="btn" onclick="fechar()">Cancelar</button></div>`)}
+function excluirConta(){
+  const u=me();if(!u||u.id.startsWith('u-'))return;
+  log('Conta excluída pelo próprio usuário');
+  S.chamados=S.chamados.filter(c=>c.dono!==u.id);S.chamados.forEach(c=>c.apoios=c.apoios.filter(id=>id!==u.id));
+  S.notifs=S.notifs.filter(n=>n.para!==u.id);S.lembretes=S.lembretes.filter(l=>l.user!==u.id);S.users=S.users.filter(x=>x.id!==u.id);
+  S.sessao=null;save();fechar();mostrarAuth();toast('Conta excluída.');
+}
+function abaAdm(k){S.adm=k;ir('admin',true)}
+function mudarPerfil(id,p){
+  const u=me(),x=user(id);if(u.perfil!=='adm'||!x||x.id===u.id||!PERFIL[p])return;
+  x.perfil=p;log(`Perfil de ${x.apelido} alterado para ${PERFIL[p]}`);notif(id,'Seu perfil agora é: '+PERFIL[p]);save();toast('Perfil atualizado.');
+}
+function addItem(e,k){
+  e.preventDefault();const v=$('#add-'+k).value.trim();
+  if(v.length<2)return toast('Digite pelo menos 2 letras.','erro');
+  if(S[k].some(x=>x.toLowerCase()===v.toLowerCase()))return toast('Esse item já existe.','erro');
+  S[k].push(v);log(`Adicionado em ${k}: ${v}`);save();ir('admin',true);
+}
+function remItem(k,i){if(S[k].length<=1)return toast('Deixe pelo menos um item.','erro');log(`Removido de ${k}: ${S[k][i]}`);S[k].splice(i,1);save();ir('admin',true)}
+function rodarTestes(){
+  const T=[
+    ['Aluno tenta abrir a Fila da TI / Painel',()=>!podeAcessar('sol','painel')&&!podeAcessar('sol','admin')],
+    ['Chamado vai de Aberta direto para Concluída',()=>!podeMudar('Aberta','Concluída')],
+    ['Aluno tenta mudar o status do próprio chamado',()=>!podeEditarStatus('sol')],
+    ['Enviar chamado vazio',()=>!!validarChamado('','')],
+    ['Descrição só com sticker',()=>!!validarChamado('Wifi da sala',STICKERS.join(' '))],
+    ['Senha guardada como texto',()=>S.users.every(x=>!('senha' in x))]
+  ];
+  $('#testes').innerHTML=T.map(([n,f])=>`<li>${f()?'✅ <b>Bloqueado</b>':'❌ <b>Falhou</b>'} · ${n}</li>`).join('');
+  log('Testes de segurança executados');save();
+}
+function pedirReset(){abrirModal(`<h2>Restaurar dados de demonstração?</h2><p>Apaga contas criadas, chamados e registros deste navegador.</p><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn perigo" onclick="resetar()">Restaurar</button><button class="btn" onclick="fechar()">Cancelar</button></div>`)}
+async function resetar(){const d=S.dark;S=await seed();S.dark=d;save();fechar();mostrarAuth();toast('Dados de demonstração restaurados.')}
+function addLembrete(e){e.preventDefault();const v=$('#lemb').value.trim();if(!v)return toast('Escreva o lembrete.','erro');S.lembretes.push({id:agora(),user:S.sessao,txt:v});save();toast('Lembrete salvo.');ir('ajuda',true)}
+function remLembrete(id){S.lembretes=S.lembretes.filter(l=>!(l.id===id&&l.user===S.sessao));save();ir('ajuda',true)}
+function exportar(){
+  if(!podeEditarStatus(me().perfil))return;
+  const cel=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const linhas=[['Número','Título','Categoria','Local','Prioridade','Status','Responsável','Aberto em','Concluído em','Apoios','Nota'],...S.chamados.map(c=>[numTxt(c.num),c.titulo,c.categoria,c.local,c.prioridade,c.status,c.resp?nomeU(c.resp):'',hora(c.criado),c.fim?hora(c.fim):'',c.apoios.length,c.nota||''])];
+  const blob=new Blob(['﻿'+linhas.map(l=>l.map(cel).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='atendeti-chamados.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  log('Relatório CSV exportado');save();toast('Relatório baixado.');
+}
+
+/* ---------- expõe funções usadas no HTML ---------- */
+Object.assign(window,{trocarAuth,fazerLogin,fazerCadastro,demo,sair,ir,atalho,apoiar,abrir,fechar,listar,filtrar,limparFiltros,dica,sticker,lerFoto,limparNovo,enviarNovo,criarChamado,mudarStatus,confirmar,enviarChat,toggleNotif,lerTodas,toggleDark,salvarApelido,pedirExclusao,excluirConta,abaAdm,mudarPerfil,addItem,remItem,rodarTestes,pedirReset,resetar,addLembrete,remLembrete,exportar});
+document.addEventListener('click',e=>{const p=$('#notif');if(!p.hidden&&!p.contains(e.target)&&!$('#bSino').contains(e.target))toggleNotif()});
+
+/* ---------- início ---------- */
+(async()=>{
+  try{localStorage.removeItem('atendeti_usuarios');localStorage.removeItem('atendeti_chamados')}catch(e){} // versão antiga guardava senha em texto
+  try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+  if(!S||S.v!==2)S=await seed();
+  save();aplicarTema();
+  console.assert(!podeMudar('Aberta','Concluída')&&podeMudar('Aberta','Em análise'),'fluxo');
+  console.assert(validarChamado('','')&&!validarChamado('Wifi da sala 5','O wifi caiu e ninguém conecta'),'validação');
+  console.assert(!podeAcessar('sol','painel')&&podeAcessar('adm','admin'),'permissões');
+  me()?mostrarApp():mostrarAuth();
+  try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+})();
+}
 </script>
 </body>
 </html>
