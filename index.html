@@ -103,6 +103,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .subtabs{display:flex;gap:8px;overflow-x:auto;padding:2px}
 .testes li{padding:8px 0;border-top:1.5px solid var(--soft);list-style:none}.testes{padding:0;margin:10px 0}
 details{border-top:1.5px solid var(--soft);padding:10px 0}summary{cursor:pointer;font-weight:700;min-height:28px}
+/* mural */
+.recorte{display:inline-grid;place-items:center;width:28px;height:26px;background:#fff;color:#14121F;transform:rotate(-7deg);font-size:15px;filter:drop-shadow(1.5px 1.5px 0 #14121F);clip-path:polygon(0 8%,10% 0,20% 7%,32% 0,45% 6%,58% 0,70% 7%,82% 0,92% 6%,100% 0,100% 92%,90% 100%,78% 93%,66% 100%,54% 94%,42% 100%,30% 93%,18% 100%,8% 94%,0 100%)}
+.postit{position:relative;background:#FFE24A;color:#14121F;border:0;box-shadow:3px 5px 0 rgba(20,18,31,.28);transform:rotate(-2deg);width:min(270px,100%);padding:18px 16px 14px;text-align:left;display:flex;flex-direction:column;gap:4px;font-size:14px;transition:width .25s,transform .25s,font-size .25s;align-self:flex-start}
+.postit::before{content:'';position:absolute;top:-9px;left:50%;width:64px;height:18px;background:rgba(255,255,255,.65);transform:translateX(-50%) rotate(3deg)}
+.postit .mais{max-height:0;overflow:hidden;transition:max-height .25s;font-weight:800;font-size:18px}
+.postit .toque{font-size:12px;opacity:.75}
+.postit.aberto{width:min(560px,100%);transform:rotate(0);font-size:17px}.postit.aberto .mais{max-height:140px}.postit.aberto .toque{display:none}
+.mural{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.aviso{background:var(--card);border:2px solid var(--ln);border-radius:4px 18px 4px 18px;padding:16px;box-shadow:4px 4px 0 var(--ln);display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.aviso:nth-child(odd){transform:rotate(-.7deg)}.aviso:nth-child(even){transform:rotate(.7deg)}.aviso:hover{transform:rotate(0) translateY(-2px)}
+.aviso h3{font-size:18px;margin:4px 0 0;line-height:1.25}.quando{font-weight:800;margin:0}
+.faixa{align-self:flex-start;border:1.5px solid #14121F;border-radius:99px;padding:2px 10px;font:700 12px 'Poppins',sans-serif;color:#14121F}
+.aviso .acoes{margin-top:auto;padding-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.aviso .acoes .btn{flex:1}
+.btn.feito{background:#14121F;color:#fff}[data-theme=dark] .btn.feito{background:var(--tq);color:#14121F}
 .bnav,.fab{display:none}
 @media(max-width:820px){
   .auth{grid-template-columns:1fr}.auth-hero{padding:24px;gap:18px}.auth-form{padding:24px}
@@ -226,7 +240,8 @@ const FLUXO={'Aberta':['Em análise','Cancelada'],'Em análise':['Em atendimento
 const FINAL=s=>s==='Concluída'||s==='Cancelada';
 const PRIOR=['Urgente','Alta','Média','Baixa'];
 const PRAZO_H={Urgente:2,Alta:24,Média:72,Baixa:120};
-const PERM={sol:['inicio','chamados','novo','perfil','ajuda'],ti:['inicio','chamados','novo','painel','perfil','ajuda'],adm:['inicio','chamados','novo','painel','admin','perfil','ajuda']};
+const PERM={sol:['inicio','mural','chamados','novo','perfil','ajuda'],ti:['inicio','mural','chamados','novo','painel','perfil','ajuda'],adm:['inicio','mural','chamados','novo','painel','admin','perfil','ajuda']};
+const podePostar=perfil=>perfil==='ti'||perfil==='adm';
 const PERFIL={sol:'Aluno',ti:'Técnico de TI',adm:'Gestão'};
 const MAX_POR_HORA=5;
 const podeMudar=(de,para)=>(FLUXO[de]||[]).includes(para);
@@ -268,12 +283,16 @@ async function hashSenha(salt,senha){
 }
 const novoSalt=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function novoUser(id,nome,apelido,email,perfil,senha,extra){const salt=novoSalt();return Object.assign({id,nome,apelido,email,perfil,turma:'',salt,hash:await hashSenha(salt,senha),trocar:false,criado:agora()},extra)}
-const base=()=>({v:3,users:[],chamados:[],config:{escola:'CETI Didácio Silva',horario:'Seg a sex, 7h às 17h',aviso:''},categorias:['Internet / Wifi','Computador','Projetor e som','Login e senha','Impressora','Infraestrutura','Outro'],ambientes:['Sala de aula','Laboratório de Informática','Biblioteca','Pátio','Secretaria','Quadra','Auditório'],logs:[],notifs:[],tent:{},sessao:null,view:'inicio',filtro:'Todos',adm:'escola',dark:false});
+const muralSeed=()=>{const t=agora();return [
+  {id:'m1',urgente:true,tipo:'ti',titulo:'Manutenção no laboratório de informática amanhã, 8h às 10h',detalhe:'Use a biblioteca 📚',quando:'Amanhã',hora:'8h às 10h',local:'',acao:'ok',autor:'Coordenação',criado:t},
+  {id:'m2',tipo:'evento',titulo:'Feira de Ciências do Didácio Silva',detalhe:'',quando:'10/12',hora:'8h às 12h',local:'Pátio',acao:'participar',autor:'Coordenação',criado:t},
+  {id:'m3',tipo:'evento',titulo:'Aulão ENEM: Redação',detalhe:'',quando:'Sexta',hora:'15h',local:'Refeitório',acao:'lembrar',autor:'Coordenação',criado:t},
+  {id:'m4',tipo:'ti',titulo:'Manutenção no Laboratório de Informática',detalhe:'',quando:'Amanhã',hora:'8h às 10h',local:'',acao:'ok',autor:'Equipe de TI',criado:t}]};
+const base=()=>({v:3,users:[],chamados:[],mural:muralSeed(),muralUser:{},muralFil:'todos',config:{escola:'CETI Didácio Silva',horario:'Seg a sex, 7h às 17h'},categorias:['Internet / Wifi','Computador','Projetor e som','Login e senha','Impressora','Infraestrutura','Outro'],ambientes:['Sala de aula','Laboratório de Informática','Biblioteca','Pátio','Secretaria','Quadra','Auditório'],logs:[],notifs:[],tent:{},sessao:null,view:'inicio',filtro:'Todos',adm:'escola',dark:false});
 
 /* ---------- dados de demonstração (só no modo #demo) ---------- */
 async function seedDemo(){
   const S0=base(),t=agora(),H=36e5;
-  S0.config.aviso='Laboratório de Informática fechado amanhã, 8h às 10h, para manutenção.';
   S0.users=[
     await novoUser('u-aluno','Lavínia Sousa','Lavínia S.','aluno@demo','sol','demo123',{turma:'2º DS A'}),
     await novoUser('u-roberto','Prof. Roberto','Prof. Roberto','roberto@demo','ti','demo123'),
@@ -348,7 +367,7 @@ function mostrarApp(){
 }
 
 /* ---------- navegação ---------- */
-const NAV={inicio:['🏠','Início'],chamados:['📋','Chamados'],novo:['➕','Abrir chamado'],painel:['📊','Painel'],admin:['⚙️','Administração'],perfil:['👤','Perfil'],ajuda:['💬','Ajuda']};
+const NAV={inicio:['🏠','Início'],mural:['<span class="recorte">📢</span>','Mural de Avisos'],chamados:['📋','Chamados'],novo:['➕','Abrir chamado'],painel:['📊','Painel'],admin:['⚙️','Administração'],perfil:['👤','Perfil'],ajuda:['💬','Ajuda']};
 const navNome=(k,u)=>k==='chamados'?(u.perfil==='sol'?'Meus chamados':'Fila da TI'):NAV[k][1];
 function ir(v,manter){
   const u=me();if(!u)return mostrarAuth();
@@ -356,7 +375,7 @@ function ir(v,manter){
   S.view=v;save();
   const it=PERM[u.perfil];
   $('#nav').innerHTML=it.map(k=>`<button class="nav ${k===v?'on':''}" ${k===v?'aria-current="page"':''} onclick="ir('${k}')"><span aria-hidden="true">${NAV[k][0]}</span>${navNome(k,u)}</button>`).join('');
-  $('#bnav').innerHTML=it.filter(k=>k!=='novo').map(k=>`<button class="${k===v?'on':''}" ${k===v?'aria-current="page"':''} onclick="ir('${k}')"><span aria-hidden="true">${NAV[k][0]}</span>${k==='chamados'?(u.perfil==='sol'?'Chamados':'Fila'):k==='admin'?'Admin':NAV[k][1]}</button>`).join('');
+  $('#bnav').innerHTML=it.filter(k=>k!=='novo').map(k=>`<button class="${k===v?'on':''}" ${k===v?'aria-current="page"':''} onclick="ir('${k}')"><span aria-hidden="true">${NAV[k][0]}</span>${k==='chamados'?(u.perfil==='sol'?'Chamados':'Fila'):k==='admin'?'Admin':k==='mural'?'Mural':NAV[k][1]}</button>`).join('');
   $('#fab').hidden=v==='novo';
   $('#titulo').textContent=v==='inicio'?'Olá, '+u.apelido.split(' ')[0]+(u.apelido.startsWith('Prof')?' '+u.apelido.split(' ')[1]:'')+'!':v==='painel'?'Painel da gestão':navNome(v,u);
   $('#view').innerHTML=VIEWS[v](u);
@@ -376,7 +395,9 @@ function cardChamado(c,u){
   return `<button class="item ${precisa||(!sol&&atrasado(c))?'alerta':''}" onclick="abrir(${c.num})"><span class="row"><b>${numTxt(c.num)} · ${esc(c.titulo)}</b>${sol?chip(c.status):chipTI(c.status)}</span>
   <span class="meta">${esc(c.local)} · ${esc(c.prioridade)}${n>1?` · 👥 ${n} pessoas`:''} · ${prazoTxt(c)}${!sol?` · ${c.resp?esc(nomeU(c.resp)):'<b>sem responsável</b>'}`:''}${precisa?' · <b>Responda a TI</b>':''}${avaliar?' · <b>Confirme se resolveu</b>':''}</span>${barra(c)}</button>`;
 }
-const aviso=()=>S.config.aviso?`<section class="card" style="background:var(--am);color:#14121F" role="note"><b>📢 Aviso da escola</b><br>${esc(S.config.aviso)}</section>`:'';
+const urgente=()=>S.mural.find(a=>a.urgente);
+const postit=a=>`<button class="postit" aria-expanded="false" onclick="togglePostit(this)"><b>⚠️ Urgente</b><span>${esc(a.titulo)}</span>${a.detalhe?`<span class="mais">${esc(a.detalhe)}</span><span class="toque">Toque para ver mais</span>`:''}</button>`;
+const aviso=()=>{const a=urgente();return a?`<div class="row" style="justify-content:flex-start;align-items:center;gap:16px">${postit(a)}<button class="link" onclick="ir('mural')">Ver mural de avisos →</button></div>`:''};
 const ATALHOS=[{ic:'📶',t:'Wifi caiu',cat:'Internet / Wifi',d:'O wifi caiu e ninguém consegue conectar. Começou hoje.',cor:'#FFE24A'},{ic:'💻',t:'PC travou',cat:'Computador',d:'O computador travou e não responde ao mouse nem ao teclado.',cor:'#00E5C7'},{ic:'📽️',t:'Projetor',cat:'Projetor e som',d:'O projetor não liga ou não mostra a imagem do computador.',cor:'#FF9ED6'},{ic:'🔑',t:'Senha',cat:'Login e senha',d:'Não consigo entrar no portal da escola, esqueci a senha.',cor:'#C3A6FF'}];
 const kpi=(v,l,bg)=>`<div class="card kpi" style="background:${bg}"><b>${v}</b>${l}</div>`;
 function barras(pares,cores){const max=Math.max(1,...pares.map(p=>p[1]));return `<div class="barras">${pares.map(([k,n])=>`<div class="r"><span>${esc(k)}</span><span class="t"><i style="width:${n/max*100}%;background:${(cores&&cores[k])||'var(--tq)'}"></i></span><b>${n}</b></div>`).join('')}</div>`}
@@ -387,15 +408,13 @@ const VIEWS={
 inicio(u){
   if(u.perfil==='sol'){
     const meus=S.chamados.filter(c=>c.dono===u.id&&(!FINAL(c.status)||(c.status==='Concluída'&&!c.conf))).sort((a,b)=>(b.status==='Aguardando solicitante')-(a.status==='Aguardando solicitante')||b.atualizado-a.atualizado);
-    const escola=S.chamados.filter(c=>!FINAL(c.status)).sort((a,b)=>b.apoios.length-a.apoios.length||b.criado-a.criado).slice(0,4);
     return `<section class="hero"><div><h2>Viu um problema na escola?</h2><p>Avise a TI em 30 segundos e acompanhe até resolver.</p><button class="btn am big" onclick="ir('novo')">+ Abrir chamado</button></div><div class="caju" aria-hidden="true">🍊</div></section>
     ${aviso()}
     <section><h3>Atalhos rápidos</h3><div class="atalhos">${ATALHOS.map((a,i)=>`<button class="atalho" style="background:${a.cor}" onclick="atalho(${i})"><span class="ic" aria-hidden="true">${a.ic}</span><b>${a.t}</b><small>Toque e envie</small></button>`).join('')}</div></section>
     <div class="grid2">
       <section class="card"><div class="row"><h3>Meus chamados</h3><button class="link" onclick="ir('chamados')">Ver todos</button></div>${meus.length?meus.map(c=>cardChamado(c,u)).join(''):'<p class="muted">Nenhum chamado em andamento. Tudo certo ✨</p>'}</section>
       ${equipeCard()}
-    </div>
-    <section class="card"><h3>Problemas na escola agora</h3><p class="muted">Tem o mesmo problema? Toque em "Eu também" em vez de abrir outro.</p>${escola.map(c=>`<div class="row line"><span><b>${esc(c.titulo)}</b><br><small class="muted">${esc(c.local)} · 👥 ${c.apoios.length+1} ${c.apoios.length?'pessoas':'pessoa'} · ${esc(c.status==='Aguardando solicitante'?'Em análise':c.status)}</small></span>${c.dono===u.id?'<small class="muted">Seu chamado</small>':c.apoios.includes(u.id)?'<small class="muted">Você também ✓</small>':`<button class="btn sm pri" onclick="apoiar(${c.num})">🙋 Eu também</button>`}</div>`).join('')||'<p class="muted">Nenhum problema aberto agora. 🎉</p>'}</section>`;
+    </div>`;
   }
   const ab=S.chamados.filter(c=>!FINAL(c.status));
   const fila=[...ab].sort((a,b)=>atrasado(b)-atrasado(a)||PRIOR.indexOf(a.prioridade)-PRIOR.indexOf(b.prioridade)||b.apoios.length-a.apoios.length).slice(0,6);
@@ -422,6 +441,17 @@ novo(u){
     <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn pri big" type="submit">Enviar para a TI</button><button type="button" class="btn" onclick="limparNovo()">Limpar</button></div>
   </form></section>`;
 },
+mural(u){
+  const eq=podePostar(u.perfil),m=muralDe(u.id),urg=urgente(),f=S.muralFil||'todos';
+  const cards=S.mural.filter(a=>!a.urgente),vistos=cards.filter(a=>m.vistos.includes(a.id));
+  const ativos=cards.filter(a=>!m.vistos.includes(a.id)&&(f==='todos'||a.tipo===f));
+  const fils={todos:'Todos',evento:'Eventos',ti:'TI e Manutenção'};
+  return `<p class="muted" style="margin:-10px 0 0">${esc(S.config.escola)} · o que rola na escola</p>
+  ${urg?`<div class="row" style="justify-content:flex-start;gap:12px">${postit(urg)}${eq?`<button class="btn sm" onclick="pedirExcluirAviso('${urg.id}')">Tirar urgente</button>`:''}</div>`:''}
+  <div class="row"><div class="filtros" role="group" aria-label="Filtrar avisos">${Object.entries(fils).map(([k,n])=>`<button class="fil ${f===k?'on':''}" aria-pressed="${f===k}" onclick="filtroMural('${k}')">${n}</button>`).join('')}</div>${eq?'<button class="btn pri" onclick="novoAviso()">+ Novo aviso</button>':''}</div>
+  <div class="mural">${ativos.map(a=>cardAviso(a,u,m,eq)).join('')||'<p class="muted">Nada por aqui agora. ✨</p>'}</div>
+  ${vistos.length?`<details class="card"><summary>Já vistos (${vistos.length})</summary>${vistos.map(a=>`<div class="line"><b>${esc(a.titulo)}</b><br><small class="muted">📅 ${esc(a.quando)} · 🕒 ${esc(a.hora)}</small></div>`).join('')}</details>`:''}`;
+},
 perfil(u){
   return `<section class="card"><h2>${esc(u.nome)}</h2><p class="muted">${PERFIL[u.perfil]}${u.turma?' · '+esc(u.turma):''} · ${esc(S.config.escola)} · ${esc(u.email)}</p></section>
   <section class="card"><h3>Trocar senha</h3><form onsubmit="trocarSenha(event)" novalidate><div class="grid2" style="gap:0 12px"><div><label for="pAtual">Senha atual</label><input id="pAtual" type="password" autocomplete="current-password"></div><div><label for="pNova">Nova senha (mín. ${u.perfil==='sol'?6:8})</label><input id="pNova" type="password" autocomplete="new-password"></div></div><button class="btn pri" style="margin-top:12px">Salvar senha</button></form></section>
@@ -445,9 +475,7 @@ admin(u){
   const lista=k=>`<div class="tags">${S[k].map((x,i)=>`<span class="tagx">${esc(x)}<button aria-label="Remover ${esc(x)}" onclick="remItem('${k}',${i})">✕</button></span>`).join('')}</div><form class="row" style="flex-wrap:nowrap" onsubmit="addItem(event,'${k}')"><label for="add-${k}" class="sr">Novo item</label><input id="add-${k}" maxlength="40" placeholder="Novo item"><button class="btn pri">Adicionar</button></form>`;
   const corpo={
     escola:()=>`<form onsubmit="salvarEscola(event)" novalidate><label for="eNome">Nome da escola</label><input id="eNome" maxlength="60" value="${esc(S.config.escola)}">
-      <label for="eHora">Horário de atendimento da TI</label><input id="eHora" maxlength="60" value="${esc(S.config.horario)}">
-      <label for="eAviso">Aviso no início (deixe vazio para esconder)</label><textarea id="eAviso" rows="2" maxlength="200">${esc(S.config.aviso)}</textarea>
-      <button class="btn pri" style="margin-top:12px">Salvar</button></form>`,
+      <label for="eHora">Horário de atendimento da TI</label><input id="eHora" maxlength="60" value="${esc(S.config.horario)}">      <button class="btn pri" style="margin-top:12px">Salvar</button></form>`,
     usuarios:()=>`<h3>Cadastrar técnico ou gestão</h3><form onsubmit="addEquipe(event)" novalidate><div class="grid2" style="gap:0 12px"><div><label for="qNome">Nome</label><input id="qNome" maxlength="60" placeholder="Ex: Prof. Roberto"></div><div><label for="qEmail">E-mail</label><input id="qEmail" type="email" maxlength="80"></div><div><label for="qSenha">Senha provisória (mín. 8)</label><input id="qSenha" type="text" autocomplete="off"></div><div><label for="qPerfil">Perfil</label><select id="qPerfil"><option value="ti">Técnico de TI</option><option value="adm">Gestão</option></select></div></div><p class="muted">No primeiro acesso, a pessoa troca a senha.</p><button class="btn pri">Cadastrar</button></form>
       <h3 style="margin-top:20px">Todos os usuários</h3><div style="overflow-x:auto"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th></tr></thead><tbody>${S.users.map(x=>`<tr><td>${esc(x.apelido)}${x.turma?`<br><small class="muted">${esc(x.turma)}</small>`:''}</td><td>${esc(x.email)}</td><td>${x.id!==u.id?`<label class="sr" for="pf-${x.id}">Perfil de ${esc(x.apelido)}</label><select id="pf-${x.id}" onchange="mudarPerfil('${x.id}',this.value)">${Object.entries(PERFIL).map(([k,n])=>`<option value="${k}" ${x.perfil===k?'selected':''}>${n}</option>`).join('')}</select>`:PERFIL[x.perfil]+' (você)'}</td></tr>`).join('')}</tbody></table></div>`,
     listas:()=>`<h3>Locais</h3><p class="muted">Ex: Lab 1, Lab 2, Sala 5.</p>${lista('ambientes')}<h3 style="margin-top:20px">Tipos de problema</h3>${lista('categorias')}`,
@@ -467,6 +495,7 @@ ajuda(u){
   <details><summary>Para que serve "Eu também"?</summary><p>Mostra que o problema afeta mais gente, sem abrir chamado repetido. A TI prioriza.</p></details>
   <details><summary>Qual o prazo?</summary><p>Urgente: 2 h. Alta: 1 dia. Média: 3 dias. Baixa: 5 dias.</p></details>
   <details><summary>Não resolveu?</summary><p>No chamado resolvido, toque em "Não resolveu" e ele volta para a TI.</p></details>
+  <details><summary>Quem posta no mural?</summary><p>A gestão e a equipe de TI. Alunos veem os avisos e se inscrevem.</p></details>
   <details><summary>Esqueci minha senha</summary><p>Fale com a gestão ou com a TI da escola.</p></details>
   <details><summary>Sobre o app</summary><p>Projeto Integrador do Técnico em Desenvolvimento de Sistemas (${esc(S.config.escola)}). Nesta versão os dados ficam neste navegador, sem servidor. Próxima etapa: banco de dados compartilhado.</p></details>
   </section></div>`;
@@ -628,6 +657,63 @@ function lerTodas(){minhas().forEach(n=>n.lido=true);save();atualizarBadge();$('
 function aplicarTema(){document.documentElement.dataset.theme=S.dark?'dark':'light'}
 function toggleDark(){S.dark=!S.dark;aplicarTema();save()}
 
+/* ---------- mural de avisos ---------- */
+const TIPO={evento:['Evento','#00E5C7'],ti:['TI e Manutenção','#C3A6FF']};
+const ACAO={participar:['Quero participar','✅ Inscrição feita! Te vejo lá','part'],lembrar:['Lembrar-me!','🔔 Combinado, eu te lembro','lemb'],ok:['Ok','','vistos']};
+function muralDe(id){S.muralUser=S.muralUser||{};return S.muralUser[id]||(S.muralUser[id]={part:[],lemb:[],vistos:[]})}
+const contar=(k,id)=>Object.values(S.muralUser||{}).filter(m=>m[k].includes(id)).length;
+function cardAviso(a,u,m,eq){
+  const [tn,cor]=TIPO[a.tipo]||TIPO.evento,[rot,feito,k]=ACAO[a.acao]||ACAO.ok,on=k!=='vistos'&&m[k].includes(a.id);
+  const acao=eq?`<small class="muted">${k==='part'?'👥 '+contar(k,a.id)+' inscritos':k==='lemb'?'🔔 '+contar(k,a.id)+' pediram lembrete':'👀 '+contar(k,a.id)+' já viram'}</small><button class="btn sm" style="flex:0 0 auto" onclick="pedirExcluirAviso('${a.id}')">Excluir</button>`
+    :`<button class="btn ${on?'feito':a.acao==='ok'?'':'pri'}" aria-pressed="${on}" onclick="avisoAcao('${a.id}')">${on?feito:rot}</button>`;
+  return `<article class="aviso"><span class="faixa" style="background:${cor}">${tn}</span><h3>${esc(a.titulo)}</h3><p class="quando">📅 ${esc(a.quando)} · 🕒 ${esc(a.hora)}${a.local?' · 📍 '+esc(a.local):''}</p>${a.detalhe?`<p class="muted" style="margin:0">${esc(a.detalhe)}</p>`:''}<div class="acoes">${acao}</div></article>`;
+}
+function togglePostit(b){const ab=b.classList.toggle('aberto');b.setAttribute('aria-expanded',ab)}
+function filtroMural(f){S.muralFil=f;ir('mural',true)}
+function avisoAcao(id){
+  const u=me(),a=S.mural.find(x=>x.id===id);if(!a||u.perfil!=='sol')return;
+  const m=muralDe(u.id),[,feito,k]=ACAO[a.acao]||ACAO.ok;
+  if(k==='vistos'){if(!m.vistos.includes(id))m.vistos.push(id);toast('👍 Beleza! Guardei em Já vistos.')}
+  else{const i=m[k].indexOf(id);if(i<0){m[k].push(id);toast(feito)}else{m[k].splice(i,1);toast(k==='part'?'Inscrição cancelada.':'Lembrete desligado.')}}
+  save();ir('mural',true);
+}
+function novoAviso(){
+  if(!podePostar(me().perfil))return;
+  abrirModal(`<div class="row"><h2>Novo aviso</h2><button class="x" onclick="fechar()" aria-label="Fechar">✕</button></div>
+  <form onsubmit="publicarAviso(event)" novalidate>
+    <label for="aTit">Título *</label><input id="aTit" maxlength="70" placeholder="Ex: Aulão ENEM: Matemática">
+    <div class="grid2" style="gap:0 12px"><div><label for="aTipo">Tipo</label><select id="aTipo" onchange="$('#aAcao').value=this.value==='evento'?'participar':'ok'"><option value="evento">Evento</option><option value="ti">TI e Manutenção</option></select></div>
+    <div><label for="aAcao">Botão para o aluno</label><select id="aAcao"><option value="participar">Quero participar</option><option value="lembrar">Lembrar-me!</option><option value="ok">Ok</option></select></div>
+    <div><label for="aQuando">Quando *</label><input id="aQuando" maxlength="20" placeholder="Ex: Sexta ou 18/12"></div>
+    <div><label for="aHora">Horário</label><input id="aHora" maxlength="20" placeholder="Ex: 15h"></div></div>
+    <label for="aLocal">Local</label><input id="aLocal" maxlength="40" placeholder="Ex: Auditório">
+    <label for="aDet">Detalhe (opcional)</label><input id="aDet" maxlength="120" placeholder="Ex: Traga caneta preta">
+    <label class="chk" style="margin-top:12px"><input type="checkbox" id="aUrg"> <span>Fixar como urgente (post-it no topo)</span></label>
+    <button class="btn pri big" style="margin-top:14px;width:100%">Publicar</button>
+  </form>`);
+}
+function publicarAviso(e){
+  e.preventDefault();const u=me();
+  if(!podePostar(u.perfil)){log('Tentativa negada de postar no mural');save();return toast('Só a gestão e a TI postam no mural.','erro')}
+  const titulo=$('#aTit').value.trim(),quando=$('#aQuando').value.trim();
+  if(letras(titulo)<5)return toast('Escreva um título com 5+ letras.','erro');
+  if(!quando)return toast('Diga quando vai ser.','erro');
+  const a={id:'m'+agora(),urgente:$('#aUrg').checked,tipo:$('#aTipo').value==='ti'?'ti':'evento',titulo,detalhe:$('#aDet').value.trim(),quando,hora:$('#aHora').value.trim()||'—',local:$('#aLocal').value.trim(),acao:ACAO[$('#aAcao').value]?$('#aAcao').value:'ok',autor:u.apelido,criado:agora()};
+  if(a.urgente)S.mural.forEach(x=>x.urgente=false);
+  S.mural.unshift(a);S.users.filter(x=>x.perfil==='sol').forEach(x=>notif(x.id,`📢 Novo no mural: ${titulo}`));
+  log('Aviso publicado no mural: '+titulo);
+  if(!save()){S.mural.shift();return}
+  fechar();toast('Aviso publicado! Os alunos foram avisados.');S.muralFil='todos';ir('mural',true);
+}
+function pedirExcluirAviso(id){
+  const a=S.mural.find(x=>x.id===id);if(!a||!podePostar(me().perfil))return;
+  abrirModal(`<h2>Excluir aviso?</h2><p><b>${esc(a.titulo)}</b></p><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn perigo" onclick="excluirAviso('${a.id}')">Excluir</button><button class="btn" onclick="fechar()">Cancelar</button></div>`);
+}
+function excluirAviso(id){
+  if(!podePostar(me().perfil))return;const a=S.mural.find(x=>x.id===id);if(!a)return;
+  S.mural=S.mural.filter(x=>x.id!==id);log('Aviso excluído do mural: '+a.titulo);save();fechar();toast('Aviso excluído.');
+}
+
 /* ---------- perfil ---------- */
 async function trocarSenha(e){
   e.preventDefault();const u=me(),atual=$('#pAtual').value,nova=$('#pNova').value,min=u.perfil==='sol'?6:8;
@@ -653,7 +739,7 @@ function abaAdm(k){S.adm=k;ir('admin',true)}
 function salvarEscola(e){
   e.preventDefault();if(!soAdm())return;const n=$('#eNome').value.trim();
   if(letras(n)<3)return toast('Escreva o nome da escola.','erro');
-  S.config.escola=n;S.config.horario=$('#eHora').value.trim()||'—';S.config.aviso=$('#eAviso').value.trim();
+  S.config.escola=n;S.config.horario=$('#eHora').value.trim()||'—';
   log('Configurações da escola alteradas');save();toast('Salvo.');mostrarApp();
 }
 async function addEquipe(e){
@@ -681,6 +767,7 @@ function rodarTestes(){
     ['Técnico tenta abrir a Administração',()=>!podeAcessar('ti','admin')],
     ['Chamado vai de Aberta direto para Concluída',()=>!podeMudar('Aberta','Concluída')],
     ['Aluno tenta mudar o status',()=>!podeEditarStatus('sol')],
+    ['Aluno tenta postar no mural',()=>!podePostar('sol')],
     ['Enviar chamado vazio',()=>!!validarChamado('','')],
     ['Senha guardada como texto',()=>S.users.every(x=>!('senha' in x)&&x.hash)]
   ];
@@ -708,7 +795,7 @@ function exportar(){
   log('Relatório CSV exportado');save();toast('Relatório baixado.');
 }
 
-Object.assign(window,{trocarAuth,configurar,fazerLogin,fazerCadastro,demo,sair,ir,atalho,apoiar,abrir,fechar,listar,filtrar,limparFiltros,dica,lerFoto,limparNovo,enviarNovo,criarChamado,mudarStatus,confirmar,reabrir,enviarChat,toggleNotif,lerTodas,toggleDark,trocarSenha,pedirExclusao,excluirConta,abaAdm,salvarEscola,addEquipe,mudarPerfil,addItem,remItem,rodarTestes,baixarBackup,lerBackup,pedirReset,resetar,exportar});
+Object.assign(window,{trocarAuth,configurar,fazerLogin,fazerCadastro,demo,sair,ir,atalho,apoiar,abrir,fechar,listar,filtrar,limparFiltros,dica,lerFoto,limparNovo,enviarNovo,criarChamado,mudarStatus,confirmar,reabrir,enviarChat,toggleNotif,lerTodas,toggleDark,trocarSenha,pedirExclusao,excluirConta,abaAdm,salvarEscola,addEquipe,mudarPerfil,addItem,remItem,rodarTestes,baixarBackup,lerBackup,pedirReset,resetar,exportar,togglePostit,filtroMural,avisoAcao,novoAviso,publicarAviso,pedirExcluirAviso,excluirAviso,$});
 document.addEventListener('click',e=>{const p=$('#notif');if(!p.hidden&&!p.contains(e.target)&&!$('#bSino').contains(e.target))toggleNotif()});
 window.addEventListener('hashchange',()=>{if((location.hash==='#demo')!==DEMO)location.reload()});
 
@@ -717,6 +804,8 @@ window.addEventListener('hashchange',()=>{if((location.hash==='#demo')!==DEMO)lo
   try{['atendeti_usuarios','atendeti_chamados','atendeti_v2'].forEach(k=>localStorage.removeItem(k))}catch(e){} // versões antigas: só dados de exemplo
   try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
   if(!S||S.v!==3)S=DEMO?await seedDemo():base();
+  if(!Array.isArray(S.mural)){S.mural=muralSeed();S.muralUser={};S.muralFil='todos'}
+  delete S.config.aviso;
   save();aplicarTema();$('#demoBar').hidden=!DEMO;
   console.assert(!podeMudar('Aberta','Concluída')&&podeMudar('Aberta','Em análise'),'fluxo');
   console.assert(validarChamado('','')&&!validarChamado('Wifi da sala 5','O wifi caiu e ninguém conecta'),'validação');
