@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AtendeTI - SEDUC Piauí</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7B2CFF">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AtendeTI">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF9F0;font-family:'Nunito',sans-serif;color:#111}
+button{font-family:'Poppins',sans-serif;cursor:pointer;border:0}
+input,select,textarea{width:100%;padding:13px 15px;border:2.5px solid #111;border-radius:14px;font:700 14px 'Nunito',sans-serif;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#7B2CFF;box-shadow:0 0 0 3px #EDE7FF}
+label{font:800 11px 'Poppins',sans-serif;margin:14px 0 6px;display:block;letter-spacing:.5px}
+.tela{display:none}.tela.ativa{display:flex}
+.aba{display:none}.aba.ativa{display:flex;flex-direction:column;gap:18px}
+.card{border:2.5px solid #111;border-radius:20px;box-shadow:5px 5px 0 #111;background:#fff;padding:18px}
+.chip{border:2.5px solid #111;border-radius:99px;padding:5px 12px;font:800 11px 'Poppins',sans-serif;display:inline-block}
+.btn{height:52px;border:2.5px solid #111;border-radius:14px;font:800 14px 'Poppins',sans-serif;box-shadow:3px 3px 0 #111;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+.btn-sm{height:38px;font-size:12px;padding:0 14px;box-shadow:2px 2px 0 #111;border-radius:11px}
+.menu{width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:transparent;font:800 14px 'Poppins',sans-serif;display:flex;gap:10px;align-items:center;border:2.5px solid transparent}
+.menu:hover{background:#FFF3B0}
+.menu.ativo{background:#00E5C7;border-color:#111;box-shadow:3px 3px 0 #111}
+.erro{color:#FF2E63;font-size:12px;font-weight:800;margin-top:5px;display:none}
+.badge-notif{position:absolute;top:-6px;right:-6px;background:#FF2E63;color:#fff;border-radius:50%;width:20px;height:20px;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.tab-btn{padding:9px 16px;border-radius:99px;border:2px solid #111;background:#fff;font:800 12px 'Poppins',sans-serif}
+.tab-btn.ativo{background:#111;color:#fff}
+.dark{background:#0F1226!important;color:#fff!important}.dark .card,.dark input,.dark select,.dark textarea{background:#1E1E2E!important;color:#fff!important;border-color:#00E5C7!important}.dark .menu:hover{background:#2A2A3A}
+.kpi{flex:1;min-width:160px}
+.progress{height:10px;border-radius:99px;background:#E9E9E9;overflow:hidden;display:flex}
+.progress i{display:block;height:100%}
+#btn-instalar{display:none;position:fixed;right:16px;bottom:16px;z-index:50;background:#FFE600}
+/* celular / tela estreita */
+@media (max-width:820px){
+  .tela.ativa{flex-direction:column}
+  #tela-auth>div{max-width:none!important;padding:24px!important}
+  #tela-auth h1{font-size:36px!important}
+  aside{width:100%!important;height:auto!important;position:static!important;border-right:0!important;border-bottom:3px solid #111}
+  aside .card{display:none}
+  main{padding:16px!important}
+  [style*="grid-template-columns"]{grid-template-columns:1fr!important}
+  #aba-inicio [style*="repeat(4"]{grid-template-columns:1fr 1fr!important}
+  #busca-global{width:100%!important}
+  .card{min-width:0!important}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN / CADASTRO -->
+<div id="tela-auth" class="tela ativa" style="min-height:100vh">
+  <div style="flex:1;background:linear-gradient(160deg,#7B2CFF,#FF6BC1 55%,#FFC233);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font:900 28px 'Poppins',sans-serif">AtendeTI 🔥</b><span class="chip" style="background:#fff;color:#111">SEDUC • PIAUÍ</span></div>
+    <div>
+      <h1 style="font:900 52px 'Poppins',sans-serif;line-height:.95;margin:0">E aí,<br>bora resolver<br>o B.O.? 🚀</h1>
+      <p style="font-size:17px;line-height:1.5;opacity:.95">Registre, acompanhe e resolva pedidos de TI da escola em 30 segundos. Sem corredor, sem recado perdido.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="chip" style="background:#FFE600;color:#111">✨ 30 SEGUNDOS</span><span class="chip" style="background:#00E5C7;color:#111">📍 TERESINA</span><span class="chip" style="background:#fff;color:#111">🍊 CAJU DO PIAUÍ</span></div>
+    </div>
+    <div style="background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.4);border-radius:18px;padding:16px">
+      <b>💡 Na demonstração</b><p style="margin:6px 0 0;font-size:13px;line-height:1.5">Use a conta demo: <b>prof.teste@escola.demo</b> / senha <b>demo123</b><br>Ou crie sua conta ao lado. Tudo fica salvo no navegador.</p>
+    </div>
+  </div>
+  <div style="flex:1;max-width:520px;padding:36px 38px;display:flex;flex-direction:column;justify-content:center">
+    <div id="box-cadastro">
+      <h2 style="font:900 28px 'Poppins',sans-serif;margin:0">Crie sua conta 🚀</h2><p style="color:#666;margin:6px 0 10px">Rápido, jovem e sem burocracia.</p>
+      <form onsubmit="return fazerCadastro(event)">
+        <label>SEU NOME *</label><input id="cad-nome" placeholder="Ex: Aluno Seduc-Pi"><div id="erro-nome" class="erro">⚠️ Coloca seu nome</div>
+        <label>SEU E-MAIL *</label><input id="cad-email" placeholder="Ex: aluno.seduc.pi@escola.demo"><div id="erro-email" class="erro">⚠️ E-mail válido, com @</div>
+        <label>VOCÊ É:</label><select id="cad-perfil"><option>Estudante • Solicitante</option><option>Equipe de TI • Atendente</option><option>Gestão • Administrador</option></select>
+        <label>SUA ESCOLA</label><input id="cad-escola" placeholder="Ex: CETI Teresina" value="CETI Teresina">
+        <label>SENHA *</label><input id="cad-senha" type="password" placeholder="Mínimo 4 caracteres"><div id="erro-senha" class="erro">⚠️ Senha 4+ caracteres</div>
+        <button class="btn" style="background:#00E5C7;width:100%;margin-top:18px" type="submit">CRIAR CONTA 🔥</button>
+      </form>
+      <p style="text-align:center">Já tem conta? <b onclick="trocarAuth('login')" style="color:#7B2CFF;cursor:pointer">Entrar aqui</b></p>
+      <button onclick="usarDemo()" class="btn" style="background:#FFE600;width:100%">ENTRAR COM CONTA DEMO ⚡</button>
+    </div>
+    <div id="box-login" style="display:none">
+      <h2 style="font:900 28px 'Poppins',sans-serif;margin:0">E aí, voltou! 👋</h2><p style="color:#666">Entra pra resolver seu B.O.</p>
+      <form onsubmit="return fazerLogin(event)">
+        <label>E-MAIL *</label><input id="log-email" placeholder="Seu e-mail" value="prof.teste@escola.demo">
+        <label>SENHA *</label><input id="log-senha" type="password" placeholder="Sua senha" value="demo123"><div id="erro-login" class="erro">⚠️ E-mail ou senha errados</div>
+        <button class="btn" style="background:#FFE600;width:100%;margin-top:18px" type="submit">ENTRAR ✨</button>
+      </form>
+      <p style="text-align:center">Não tem conta? <b onclick="trocarAuth('cadastro')" style="color:#7B2CFF;cursor:pointer">Criar agora</b></p>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="tela-app" class="tela" style="min-height:100vh">
+  <aside style="width:280px;background:#fff;border-right:3px solid #111;padding:20px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh">
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><div style="width:48px;height:48px;background:#00E5C7;border:3px solid #111;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:24px">🍊</div><div><b style="font:900 20px 'Poppins',sans-serif">AtendeTI</b><div style="font-size:11px;font-weight:800;color:#7B2CFF">SEDUC • PIAUÍ • TERESINA</div></div></div>
+    <button class="menu ativo" id="m-inicio" onclick="mudarAba('inicio')">🏠 Início</button>
+    <button class="menu" id="m-chamados" onclick="mudarAba('chamados')">📋 Meus chamados <span id="qtd-chamados" class="chip" style="background:#FFE600;margin-left:auto">3</span></button>
+    <button class="menu" id="m-novo" onclick="mudarAba('novo')">✨ Novo chamado</button>
+    <button class="menu" id="m-painel" onclick="mudarAba('painel')">📊 Painel da gestão</button>
+    <button class="menu" id="m-ajuda" onclick="mudarAba('ajuda')">💬 Ajuda e calendário</button>
+    <div class="card" style="margin-top:12px;background:#111;color:#fff">
+      <b>⭐ Seus pontos: <span id="pontos-side">120</span></b><p style="font-size:12px;line-height:1.5;margin:8px 0">Selos: 🏆 Detector de B.O. • 🔥 Foco total<br>Ranking: <b>3º lugar</b> • Só você vê seus dados</p>
+      <button onclick="verRanking()" class="btn btn-sm" style="background:#FFE600;width:100%">VER RANKING 🏆</button>
+    </div>
+    <div style="margin-top:auto;display:flex;gap:8px">
+      <button onclick="toggleDark()" class="btn btn-sm" style="background:#111;color:#fff;flex:1">🌙 Modo escuro</button>
+      <button onclick="sair()" class="btn btn-sm" style="background:#fff;flex:1">SAIR ↩</button>
+    </div>
+  </aside>
+
+  <main id="main-app" style="flex:1;padding:22px 26px;max-width:1100px;margin:0 auto;width:100%">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+      <div><h1 id="boas-vindas" style="font:900 28px 'Poppins',sans-serif;margin:0">Olá, Lavinia! 👋</h1><p style="margin:4px 0 0;color:#666">O que vamos resolver hoje? <span id="selo-perfil" class="chip" style="background:#C6FF00">ESTUDANTE</span></p></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <input id="busca-global" placeholder="🔍 Buscar chamado, ex: Wifi..." oninput="buscarGlobal()" style="width:280px">
+        <button onclick="abrirNotificacoes()" style="position:relative;width:48px;height:48px;border:2.5px solid #111;border-radius:50%;background:#FFE600;font-size:18px">🔔<span id="badge-notif" class="badge-notif">2</span></button>
+        <button onclick="mudarAba('novo')" class="btn" style="background:#00E5C7">+ NOVO CHAMADO</button>
+      </div>
+    </div>
+
+    <div id="box-notif" style="display:none;background:#111;color:#fff;border:2.5px solid #111;border-radius:18px;padding:16px;margin-top:16px">
+      <b>🔔 Notificações</b><p style="font-size:13px;line-height:1.7;margin:8px 0">✅ #0151 mudou para <b>Em análise</b> • Hoje, 15h<br>💬 TI respondeu: "Já estamos vendo seu Wifi"<br>⚠️ Manutenção no laboratório amanhã, 8h às 10h</p>
+      <button onclick="fecharNotificacoes()" class="btn btn-sm" style="background:#00E5C7">Entendi! Marcar como lido</button>
+    </div>
+
+    <!-- INICIO -->
+    <div id="aba-inicio" class="aba ativa" style="margin-top:18px">
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <div class="card" style="flex:2;min-width:300px;background:linear-gradient(135deg,#7B2CFF,#FF6BC1);color:#fff;position:relative;overflow:hidden"><span class="chip" style="background:#fff;color:#111;position:absolute;top:14px;right:14px">DEU BOM! ✨</span><h2 style="font:900 30px 'Poppins',sans-serif;margin:0;line-height:1.1">E aí,<br>bora resolver? 🚀</h2><p style="font-weight:700">Conta o B.O. em 30 segundos. A TI já recebe na hora.</p><button onclick="mudarAba('novo')" class="btn" style="background:#FFE600">ABRIR CHAMADO ⚡</button><div style="position:absolute;right:16px;bottom:8px;font-size:64px">🍊</div></div>
+        <div class="card" style="flex:1;min-width:240px;background:#FFE600"><b>⚠️ AVISO DA ESCOLA</b><p style="font-size:13px;line-height:1.5;margin:8px 0">Manutenção no laboratório amanhã, 8h às 10h. Aproveita para usar a biblioteca!</p><button onclick="mudarAba('ajuda')" class="btn btn-sm" style="background:#fff">VER CALENDÁRIO 📅</button></div>
+      </div>
+
+      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font:800 18px 'Poppins',sans-serif">Abertura rápida ⚡</h3><span class="chip" style="background:#C6FF00">30 SEG</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px">
+        <button onclick="abrirRapido('Wifi caiu')" style="text-align:left;padding:16px;border:2.5px solid #111;border-radius:18px;background:#FFE600;box-shadow:3px 3px 0 #111"><div style="font-size:28px">📶</div><b>Wifi caiu</b><div style="font-size:12px">1 toque e já abre</div></button>
+        <button onclick="abrirRapido('PC travou')" style="text-align:left;padding:16px;border:2.5px solid #111;border-radius:18px;background:#00E5C7;box-shadow:3px 3px 0 #111"><div style="font-size:28px">💻</div><b>PC travou</b><div style="font-size:12px">Lab • Sala</div></button>
+        <button onclick="abrirRapido('Esqueci a senha')" style="text-align:left;padding:16px;border:2.5px solid #111;border-radius:18px;background:#FF6BC1;color:#fff;box-shadow:3px 3px 0 #111"><div style="font-size:28px">🔑</div><b>Esqueci a senha</b><div style="font-size:12px">Portal • Wifi</div></button>
+        <button onclick="mudarAba('novo')" style="text-align:left;padding:16px;border:2.5px solid #111;border-radius:18px;background:#fff;box-shadow:3px 3px 0 #111"><div style="font-size:28px">❓</div><b>Outro B.O.</b><div style="font-size:12px">Conta pra gente</div></button>
+      </div></div>
+
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <div class="card" style="flex:1;min-width:280px"><b>🔥 Mais pedidos hoje na sua escola</b><p style="font-size:13px;line-height:1.7">📶 Wifi da sala 5 - 8 alunos reportaram<br>💻 PC do lab 2 travando - 5 alunos<br>🔑 Senha do portal - 3 alunos</p><button onclick="abrirRapido('Wifi caiu')" class="btn btn-sm" style="background:#EDE7FF;width:100%">Tô com esse problema também +1</button></div>
+        <div class="card" style="flex:1;min-width:280px"><div style="display:flex;justify-content:space-between"><b>#0151 • Acesso ao portal</b><span class="chip" style="background:#FFE600">Em análise</span></div><div class="progress" style="margin:14px 0"><i style="width:50%;background:#00E5C7"></i></div><div style="font-size:12px;color:#666">Aberta → Em análise → Em atendimento → Concluída • Previsão: hoje, 16h</div><button onclick="mudarAba('chamados')" class="btn btn-sm" style="background:#EDE7FF;width:100%;margin-top:12px">VER MEUS CHAMADOS →</button></div>
+      </div>
+    </div>
+
+    <!-- CHAMADOS -->
+    <div id="aba-chamados" class="aba" style="margin-top:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 style="margin:0;font:900 24px 'Poppins',sans-serif">Meus chamados 📋</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="tab-btn ativo" id="f-todos" onclick="filtrar('Todos')">Todos</button><button class="tab-btn" id="f-aberta" onclick="filtrar('Aberta')">Aberta</button><button class="tab-btn" id="f-analise" onclick="filtrar('Em análise')">Em análise</button><button class="tab-btn" id="f-atendimento" onclick="filtrar('Em atendimento')">Em atendimento</button><button class="tab-btn" id="f-concluida" onclick="filtrar('Concluída')">Concluída</button></div></div>
+      <p style="margin:0;color:#666;font-size:13px">Só você, a TI e a gestão veem. 🔒 Clique em um chamado para abrir o detalhe, chat e mudar o status.</p>
+      <div id="lista-chamados" style="display:grid;grid-template-columns:1fr 1fr;gap:16px"></div>
+      <div class="card"><b>💬 Chat com a TI • <span id="chat-titulo">#0151</span></b><div id="chat-box" style="background:#F2F2F2;color:#111;border-radius:14px;padding:12px;margin:10px 0;font-size:13px;line-height:1.7;min-height:80px"><b>TI:</b> Já estamos vendo seu Wifi 😉<br><b>Você:</b> Valeu! É da sala 5.</div><div style="display:flex;gap:8px"><input id="chat-msg" placeholder="Escreve aqui..." onkeydown="if(event.key==='Enter')enviarChat()"><button onclick="enviarChat()" class="btn btn-sm" style="background:#00E5C7">Enviar</button></div><p style="font-size:11px;color:#666">Tudo fica no histórico do chamado, sem precisar ir para o WhatsApp.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button onclick="mudarAba('novo')" class="btn" style="background:#FFE600">+ NOVO CHAMADO</button><button onclick="tentarAbrirFila()" class="btn" style="background:#fff">🔒 TESTE: Tentar abrir fila da TI</button><button onclick="simularTransicaoInvalida()" class="btn" style="background:#fff">TESTE: Transição inválida ⛔</button></div>
+    </div>
+
+    <!-- NOVO -->
+    <div id="aba-novo" class="aba" style="margin-top:18px">
+      <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start">
+        <div class="card"><h2 style="margin:0;font:900 24px 'Poppins',sans-serif">Novo chamado ✨</h2><p style="color:#666;margin:6px 0">30 segundos e pronto!</p>
+          <form onsubmit="return salvarChamado(event)">
+            <label>TÍTULO *</label><input id="titulo" placeholder="Ex: Wifi da sala 5"><div id="erro-titulo" class="erro">⚠️ Preenche o título!</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>CATEGORIA</label><select id="categoria"><option>Internet</option><option>Laboratório</option><option>Login e senha</option><option>Outro problema</option></select></div><div><label>ONDE? • AMBIENTE</label><select id="local"><option>Sala de aula</option><option>Laboratório</option><option>Biblioteca</option><option>Pátio</option></select></div></div>
+            <label>PRIORIDADE</label><select id="prioridade"><option>Baixa</option><option>Média</option><option selected>Alta</option><option>Urgente 🔥</option></select>
+            <label>📸 TIRA FOTO DO PROBLEMA (opcional)</label><input id="foto" type="file" accept="image/*" capture="environment" onchange="mostrarFoto(event)"><div id="preview-foto" style="margin-top:8px;font-size:12px;color:#666"></div>
+            <label>DESCREVE O B.O. *</label><textarea id="descricao" rows="4" placeholder="O que aconteceu?"></textarea><div id="erro-desc" class="erro">⚠️ Conta o que aconteceu!</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="chip" style="background:#fff" onclick="usarSticker('🌵 Mandacaru')">🌵 Mandacaru</button><button type="button" class="chip" style="background:#fff" onclick="usarSticker('☀️ Sol do Sertão')">☀️ Sol do Sertão</button><button type="button" class="chip" style="background:#fff" onclick="usarSticker('🎓 Partiu ENEM')">🎓 Partiu ENEM</button></div>
+            <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" style="background:#00E5C7;flex:1" type="submit">ENVIAR 🚀 +10 PONTOS</button><button type="button" onclick="limparForm()" class="btn" style="background:#fff">LIMPAR</button></div>
+          </form>
+        </div>
+        <div class="card" style="background:#111;color:#fff"><b>💡 Como escrever um bom chamado?</b><ul style="font-size:13px;line-height:1.7"><li>Coloca onde é: sala, lab ou biblioteca</li><li>Conta o que aconteceu, quando começou</li><li>Se puder, manda foto do problema</li><li>Escolhe a prioridade certa: Urgente é só se trava a aula</li></ul><b>Exemplo bom:</b><p style="font-size:13px;background:#222;padding:10px;border-radius:10px">"Wifi da sala 5 caiu hoje, 14h. Nenhum celular conecta."</p></div>
+      </div>
+    </div>
+
+    <!-- PAINEL -->
+    <div id="aba-painel" class="aba" style="margin-top:18px">
+      <h2 style="margin:0;font:900 24px 'Poppins',sans-serif">Painel da gestão 📊</h2>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <div class="card kpi" style="background:#EDE7FF"><div style="font-size:28px;font-weight:900" id="kpi-total">12</div><div>Total de pedidos</div></div>
+        <div class="card kpi" style="background:#FFE600"><div style="font-size:28px;font-weight:900" id="kpi-abertos">4</div><div>Abertos / Em análise</div></div>
+        <div class="card kpi" style="background:#00E5C7"><div style="font-size:28px;font-weight:900" id="kpi-concluidos">6</div><div>Concluídos</div></div>
+        <div class="card kpi" style="background:#FF6BC1;color:#fff"><div style="font-size:28px;font-weight:900">2h30</div><div>Tempo médio</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="card"><b>Por status</b><p style="font-size:13px;line-height:1.8">🟡 Aberta: 2<br>🟠 Em análise: 2<br>🔵 Em atendimento: 2<br>🟢 Concluída: 6</p><div class="progress"><i style="width:50%;background:#00E5C7"></i><i style="width:50%;background:#FFE600"></i></div><small>50% concluídos</small></div>
+        <div class="card"><b>Por categoria</b><p style="font-size:13px;line-height:1.8">📶 Internet: 5<br>💻 Laboratório: 4<br>🔑 Login e senha: 3</p><button onclick="exportarRelatorio()" class="btn btn-sm" style="background:#111;color:#fff">⬇ EXPORTAR RELATÓRIO</button></div>
+      </div>
+      <div class="card"><b>Fluxo oficial - não muda:</b><p style="margin:8px 0">Aberta → Em análise → Em atendimento → Concluída</p><button onclick="simularTransicaoInvalida()" class="btn btn-sm" style="background:#fff">TESTE: Transição inválida ⛔</button></div>
+    </div>
+
+    <!-- AJUDA -->
+    <div id="aba-ajuda" class="aba" style="margin-top:18px">
+      <h2 style="margin:0;font:900 24px 'Poppins',sans-serif">Ajuda + Calendário 💜</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="card"><b>📅 Calendário da escola</b><p style="font-size:13px;line-height:1.8">📚 Lab livre para estudo: Seg e Qua, 14h às 16h<br>🧪 Manutenção lab: Amanhã 8h às 10h<br>🎓 Aulão ENEM: Sexta, 15h</p><button onclick="adicionarLembrete()" class="btn btn-sm" style="background:#FFE600">+ ADICIONAR LEMBRETE</button></div>
+        <div class="card"><b>❓ Perguntas frequentes</b><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><button onclick="mostrarResposta('Como acompanhar? Abra Meus Chamados e clique no chamado. O histórico mostra tudo.')" class="btn btn-sm" style="background:#F2F2F2;justify-content:flex-start">Como acompanhar meu pedido?</button><button onclick="mostrarResposta('Esqueci a senha: no Login, use a conta demo ou crie outra conta. Na versão completa terá Recuperar senha.')" class="btn btn-sm" style="background:#F2F2F2;justify-content:flex-start">Esqueci minha senha, e agora?</button><button onclick="mostrarResposta('Quem vê meu pedido? Só você, a TI e a gestão. Seus colegas não veem.')" class="btn btn-sm" style="background:#F2F2F2;justify-content:flex-start">Quem vê meu pedido?</button></div><p id="resposta-ajuda" style="font-size:13px;background:#EDE7FF;color:#111;padding:10px;border-radius:10px;margin-top:10px">Clique em uma pergunta acima.</p></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<button id="btn-instalar" class="btn">📲 INSTALAR APP</button>
+
+<script>
+// Escapa texto digitado antes de ir para innerHTML (evita injeção de HTML/script).
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var usuarioAtual=null, pontos=120, filtroAtual='Todos', buscaAtual='', selecionado=null;
+var usuarios=[]; try{usuarios=JSON.parse(localStorage.getItem('atendeti_usuarios')||'[]')}catch(e){usuarios=[]}
+if(!usuarios.length) usuarios=[{nome:'Prof. Teste',email:'prof.teste@escola.demo',senha:'demo123',perfil:'Estudante • Solicitante'}];
+var chamados=[
+{id:'#0151',titulo:'Acesso ao portal',status:'Em análise',categoria:'Login e senha',local:'Sala de aula',prioridade:'Alta',descricao:'Não consigo entrar no portal da escola.'},
+{id:'#0148',titulo:'Projetor sala 3',status:'Em atendimento',categoria:'Laboratório',local:'Sala de aula',prioridade:'Alta',descricao:'Projetor não liga.'},
+{id:'#0145',titulo:'Wifi da sala 5',status:'Aberta',categoria:'Internet',local:'Sala de aula',prioridade:'Urgente 🔥',descricao:'Wifi caiu, ninguém conecta.'}
+];
+try{var salvos=JSON.parse(localStorage.getItem('atendeti_chamados')||'null');if(salvos)chamados=salvos}catch(e){}
+function salvarChamados(){try{localStorage.setItem('atendeti_chamados',JSON.stringify(chamados))}catch(e){}}
+function trocarAuth(t){document.getElementById('box-cadastro').style.display=t==='cadastro'?'block':'none';document.getElementById('box-login').style.display=t==='login'?'block':'none'}
+function fazerCadastro(e){e.preventDefault();var nome=document.getElementById('cad-nome').value.trim(),email=document.getElementById('cad-email').value.trim(),senha=document.getElementById('cad-senha').value,perfil=document.getElementById('cad-perfil').value;var ok=true;document.getElementById('erro-nome').style.display=nome?'none':'block';if(!nome)ok=false;document.getElementById('erro-email').style.display=(email&&email.indexOf('@')>-1)?'none':'block';if(!email||email.indexOf('@')<0)ok=false;document.getElementById('erro-senha').style.display=senha.length>=4?'none':'block';if(senha.length<4)ok=false;if(!ok)return false;usuarios.push({nome:nome,email:email,senha:senha,perfil:perfil});try{localStorage.setItem('atendeti_usuarios',JSON.stringify(usuarios))}catch(e){}usuarioAtual={nome:nome,email:email,perfil:perfil};pontos+=20;atualizarPontos();alert('Conta criada! Bem-vindo, '+nome+' 🎉 +20 pontos');entrarNoApp();return false}
+function fazerLogin(e){e.preventDefault();var email=document.getElementById('log-email').value.trim(),senha=document.getElementById('log-senha').value;var a=usuarios.find(u=>u.email===email&&u.senha===senha);if(!a){document.getElementById('erro-login').style.display='block';return false}usuarioAtual=a;entrarNoApp();return false}
+function usarDemo(){usuarioAtual={nome:'Prof. Teste',email:'prof.teste@escola.demo',perfil:'Estudante • Solicitante'};entrarNoApp()}
+function entrarNoApp(){document.getElementById('tela-auth').classList.remove('ativa');document.getElementById('tela-app').classList.add('ativa');document.getElementById('selo-perfil').innerText=usuarioAtual.perfil.indexOf('TI')>-1?'EQUIPE TI':(usuarioAtual.perfil.indexOf('Gestão')>-1?'GESTÃO':'ESTUDANTE');document.getElementById('boas-vindas').innerText='Olá, '+usuarioAtual.nome.split(' ')[0]+'! 👋';renderChamados();atualizarPontos();mudarAba('inicio')}
+function sair(){document.getElementById('tela-app').classList.remove('ativa');document.getElementById('tela-auth').classList.add('ativa');trocarAuth('login')}
+function mudarAba(aba){document.querySelectorAll('.aba').forEach(a=>a.classList.remove('ativa'));document.querySelectorAll('.menu').forEach(m=>m.classList.remove('ativo'));document.getElementById('aba-'+aba).classList.add('ativa');var b=document.getElementById('m-'+aba);if(b)b.classList.add('ativo');if(aba==='chamados')renderChamados();if(aba==='painel')atualizarPainel();window.scrollTo(0,0)}
+function atualizarPontos(){document.getElementById('pontos-side').innerText=pontos}
+function abrirRapido(txt){document.getElementById('titulo').value=txt;document.getElementById('descricao').value=txt+' - preciso de ajuda!';if(txt.indexOf('Wifi')>-1)document.getElementById('categoria').value='Internet';if(txt.indexOf('PC')>-1)document.getElementById('categoria').value='Laboratório';if(txt.indexOf('senha')>-1)document.getElementById('categoria').value='Login e senha';mudarAba('novo')}
+function filtrar(f){filtroAtual=f;document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('ativo'));var map={'Todos':'f-todos','Aberta':'f-aberta','Em análise':'f-analise','Em atendimento':'f-atendimento','Concluída':'f-concluida'};document.getElementById(map[f]).classList.add('ativo');renderChamados()}
+function buscarGlobal(){buscaAtual=document.getElementById('busca-global').value.toLowerCase();if(document.getElementById('aba-chamados').classList.contains('ativa'))renderChamados();else if(buscaAtual){mudarAba('chamados');renderChamados()}}
+function corStatus(s){return s==='Aberta'?'#FFE600':s==='Em análise'?'#FFB800':s==='Em atendimento'?'#00E5C7':'#7B2CFF'}
+function renderChamados(){var l=document.getElementById('lista-chamados');var lista=chamados.filter(c=>(filtroAtual==='Todos'||c.status===filtroAtual)&&(!buscaAtual||(c.titulo+c.id+c.categoria).toLowerCase().includes(buscaAtual)));document.getElementById('qtd-chamados').innerText=chamados.length;if(!lista.length){l.innerHTML='<div class="card">Nenhum chamado encontrado com esse filtro / busca. <button onclick="filtrar(\'Todos\');document.getElementById(\'busca-global\').value=\'\';buscaAtual=\'\';renderChamados()" class="btn btn-sm" style="background:#FFE600">Limpar filtro</button></div>';return}l.innerHTML=lista.map(c=>'<div class="card" onclick="selecionarChamado(\''+c.id+'\')" style="cursor:pointer;'+(selecionado===c.id?'outline:3px solid #7B2CFF':'')+'"><div style="display:flex;justify-content:space-between;gap:10px"><b>'+c.id+' • '+esc(c.titulo)+'</b><span class="chip" style="background:'+corStatus(c.status)+';color:#111">'+c.status+'</span></div><p style="font-size:13px;margin:8px 0">'+esc(c.descricao)+'</p><div style="font-size:12px;opacity:.7">'+esc(c.categoria)+' • '+esc(c.local)+' • '+esc(c.prioridade)+'</div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap" onclick="event.stopPropagation()"><button onclick="avancarStatus(\''+c.id+'\')" class="btn btn-sm" style="background:#00E5C7">▶ Avançar status</button><button onclick="selecionarChamado(\''+c.id+'\')" class="btn btn-sm" style="background:#EDE7FF">Ver detalhe</button></div></div>').join('')}
+function selecionarChamado(id){selecionado=id;var c=chamados.find(x=>x.id===id);document.getElementById('chat-titulo').innerText=id+' • '+c.titulo;document.getElementById('chat-box').innerHTML='<b>TI:</b> Estamos vendo seu chamado <b>'+id+'</b> 😉<br><b>Você:</b> '+esc(c.descricao);renderChamados()}
+function avancarStatus(id){var c=chamados.find(x=>x.id===id);var fluxo=['Aberta','Em análise','Em atendimento','Concluída'];var i=fluxo.indexOf(c.status);if(i>=3){alert('✅ Este chamado já está Concluído!');return}c.status=fluxo[i+1];salvarChamados();alert('✅ '+id+' avançou para: '+c.status);renderChamados();atualizarPainel()}
+function salvarChamado(e){e.preventDefault();var t=document.getElementById('titulo').value.trim(),d=document.getElementById('descricao').value.trim();document.getElementById('erro-titulo').style.display=t?'none':'block';document.getElementById('erro-desc').style.display=d?'none':'block';if(!t||!d){alert('⚠️ Preenche título e descrição!');return false}var nid='#0'+(150+chamados.length+2);chamados.unshift({id:nid,titulo:t,status:'Aberta',categoria:document.getElementById('categoria').value,local:document.getElementById('local').value,prioridade:document.getElementById('prioridade').value,descricao:d});salvarChamados();pontos+=10;atualizarPontos();document.getElementById('badge-notif').innerText='3';alert('Chamado criado! 🎉 '+nid+' - Aberta • +10 pontos');limparForm();mudarAba('chamados');return false}
+function limparForm(){document.getElementById('titulo').value='';document.getElementById('descricao').value='';document.getElementById('preview-foto').innerText=''}
+function mostrarFoto(e){var f=e.target.files[0];if(f){document.getElementById('preview-foto').innerText='📸 Foto anexada: '+f.name;alert('Foto anexada! 📸')}}
+function usarSticker(s){var d=document.getElementById('descricao');d.value=d.value+' '+s}
+function enviarChat(){var m=document.getElementById('chat-msg').value.trim();if(!m)return;var box=document.getElementById('chat-box');box.innerHTML+='<br><b>Você:</b> '+esc(m);document.getElementById('chat-msg').value='';setTimeout(()=>{box.innerHTML+='<br><b>TI:</b> Recebido! Já estamos vendo 👀'},700)}
+function abrirNotificacoes(){document.getElementById('box-notif').style.display='block'}
+function fecharNotificacoes(){document.getElementById('box-notif').style.display='none';document.getElementById('badge-notif').innerText='0'}
+function toggleDark(){document.getElementById('main-app').classList.toggle('dark');document.querySelector('aside').style.background=document.getElementById('main-app').classList.contains('dark')?'#1E1E2E':'#fff';document.querySelector('aside').style.color=document.getElementById('main-app').classList.contains('dark')?'#fff':''}
+function tentarAbrirFila(){if(usuarioAtual&&usuarioAtual.perfil.indexOf('Solicitante')===-1&&usuarioAtual.perfil.indexOf('Estudante')===-1){alert('✅ Você pode abrir a fila, você é da TI / Gestão. Indo para o Painel...');mudarAba('painel');return}alert('⛔ BLOQUEADO! Essa tela é só da equipe de TI. Evento registrado no log de segurança.')}
+function simularTransicaoInvalida(){alert('⛔ TRANSIÇÃO INVÁLIDA! Um chamado Aberto NÃO pode ir direto para Concluído. Tem que passar por Em análise e Em atendimento.')}
+function atualizarPainel(){document.getElementById('kpi-total').innerText=12+chamados.length-3;document.getElementById('kpi-abertos').innerText=chamados.filter(c=>c.status!=='Concluída').length;document.getElementById('kpi-concluidos').innerText=chamados.filter(c=>c.status==='Concluída').length+5}
+function exportarRelatorio(){alert('📊 Relatório exportado! Total: '+chamados.length+' chamados no protótipo. Na versão completa, baixa em PDF.')}
+function verRanking(){alert('🏆 Ranking da turma:\n1º - Maria - 210 pts\n2º - Fernanda - 180 pts\n3º - Você - '+pontos+' pts\nContinue abrindo chamados para subir!')}
+function adicionarLembrete(){var t=prompt('Qual lembrete? Ex: Levar cabo HDMI amanhã');if(t)alert('✅ Lembrete salvo: '+t)}
+function mostrarResposta(txt){document.getElementById('resposta-ajuda').innerText=txt}
+renderChamados();
+
+// ---- App instalável (PWA) ----
+if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('sw.js')}
+var pedidoInstalar=null, btnInstalar=document.getElementById('btn-instalar');
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pedidoInstalar=e;btnInstalar.style.display='inline-flex'});
+btnInstalar.onclick=function(){if(!pedidoInstalar)return;pedidoInstalar.prompt();pedidoInstalar.userChoice.then(function(){pedidoInstalar=null;btnInstalar.style.display='none'})};
+window.addEventListener('appinstalled',function(){btnInstalar.style.display='none'});
+</script>
+</body>
+</html>

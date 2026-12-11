@@ -1,0 +1,13 @@
+{
+  "name": "AtendeTI - SEDUC Piauí",
+  "short_name": "AtendeTI",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF9F0",
+  "theme_color": "#7B2CFF",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
